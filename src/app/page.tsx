@@ -18,7 +18,7 @@ const FAQ = [
   ["I contenuti sono ufficiali?", "No. Sono materiali originali, rielaborati con parole nostre. Il sito non è affiliato a MUR, INDIRE o università."],
   ["Cosa è gratis?", "Un argomento completo: riassunto, mappa, flashcard e quiz. Il resto richiede un piano."],
   ["Posso disdire quando voglio?", "Sì, l'abbonamento si gestisce da solo dall'area account (portale clienti), senza scrivere a nessuno."],
-  ["Che differenza c'è tra mensile e pass?", "Il mensile si rinnova ogni mese; il pass si paga una volta e vale fino alla data del concorso."],
+  ["Che differenza c'è tra mensile e pass?", config.prices.passValidUntil ? "Il mensile si rinnova ogni mese; il pass si paga una volta e vale fino alla data del concorso." : "Il mensile si rinnova ogni mese; il pass si paga una volta e vale 12 mesi, senza rinnovo."],
   ["Posso studiare dal telefono?", "Sì, il sito è pensato prima di tutto per lo smartphone."],
 ] as const;
 
@@ -54,9 +54,9 @@ export default async function Home() {
         <h2 id="prezzi" className="text-2xl font-bold">Prezzi</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-slate-200 p-5"><h3 className="font-semibold">Mensile</h3><p className="mt-2 text-3xl font-bold">{config.prices.monthlyEur.toFixed(2).replace(".", ",")} €<span className="text-sm font-normal text-slate-500"> /mese</span></p><p className="mt-2 text-sm text-slate-600">Tutti gli argomenti, annulli quando vuoi.</p></div>
-          <div className="rounded-xl border-2 border-indigo-600 p-5"><h3 className="font-semibold">Pass fino al concorso</h3><p className="mt-2 text-3xl font-bold">{config.prices.passEur} €<span className="text-sm font-normal text-slate-500"> una tantum</span></p><p className="mt-2 text-sm text-slate-600">Accesso completo fino alla data della prova.</p></div>
+          <div className="rounded-xl border-2 border-indigo-600 p-5"><h3 className="font-semibold">Pass {config.prices.passValidUntil ? "fino al concorso" : "12 mesi"}</h3><p className="mt-2 text-3xl font-bold">{config.prices.passEur} €<span className="text-sm font-normal text-slate-500"> una tantum</span></p><p className="mt-2 text-sm text-slate-600">{config.prices.passValidUntil ? `Accesso completo fino al ${new Date(config.prices.passValidUntil).toLocaleDateString("it-IT")}.` : "Accesso completo per 12 mesi, senza rinnovo."}</p></div>
         </div>
-        <p className="mt-3 text-xs text-slate-500">Prezzi IVA inclusa. TODO_GIOVANNI: verificare con il commercialista.</p>
+        <p className="mt-3 text-xs text-slate-500">Prezzi IVA inclusa. Pagamenti sicuri con Stripe, che agisce come venditore ed emette la ricevuta.</p>
       </section>
 
       <section aria-labelledby="faq" className="py-8">

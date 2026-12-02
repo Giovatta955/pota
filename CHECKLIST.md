@@ -59,6 +59,14 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [ ] Segreti GitHub per il backup: `SUPABASE_DB_URL`, `BACKUP_PASSPHRASE` (Giovanni)
 - [ ] SMTP gratuito (es. Resend) in Supabase prima del lancio (Giovanni)
 
+## Lancio ufficiale (decisioni del 2026-12-02)
+- [x] Modello di vendita: Stripe Managed Payments (Stripe venditore). Testi di termini, privacy, recesso, footer e home riscritti di conseguenza; prezzi confermati (9,90 €/mese, pass 39 €); pass di 12 mesi finché non c'è la data del concorso (2026-12-02)
+- [ ] Nome e email del gestore in `src/lib/site.ts` (Giovanni)
+- [ ] Dominio: acquisto (Giovanni), poi collegamento Netlify, Supabase, Stripe (Claude, vedi DEPLOY.md §7)
+- [ ] Attivazione Managed Payments e chiavi live su Stripe; rotazione delle chiavi esposte (Giovanni)
+- [ ] Revisione dei testi legali da parte di un consulente, poi `legalReviewed: true`
+- [ ] Pubblicazione con commit `[deploy]` dopo i punti sopra
+
 ## Fase 7 — Deploy
 - [x] Preparazione deploy: `DEPLOY.md`, `npm run preflight`, header di sicurezza, CI GitHub (2026-11-04)
 - [x] Scelto Netlify free (uso commerciale ammesso; Vercel Hobby no) + `netlify.toml` con pubblicazione solo su commit `[deploy]` (2026-11-04)

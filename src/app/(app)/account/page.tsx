@@ -31,11 +31,10 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <fieldset className="space-y-2">
             <legend className="font-semibold">Scegli un piano</legend>
             <label className="flex items-center gap-3 rounded-lg border border-slate-300 p-3"><input type="radio" name="plan" value="monthly" defaultChecked /> Abbonamento mensile — {config.prices.monthlyEur.toFixed(2)} €/mese</label>
-            <label className="flex items-center gap-3 rounded-lg border border-slate-300 p-3"><input type="radio" name="plan" value="pass" /> Pass fino al concorso — {config.prices.passEur} € una tantum</label>
+            <label className="flex items-center gap-3 rounded-lg border border-slate-300 p-3"><input type="radio" name="plan" value="pass" /> Pass {config.prices.passValidUntil ? `fino al ${new Date(config.prices.passValidUntil).toLocaleDateString("it-IT")}` : "12 mesi"} — {config.prices.passEur} € una tantum</label>
           </fieldset>
           <label className="flex items-start gap-3 text-sm">
             <input type="checkbox" name="consent" required className="mt-1" />
-            {/* TODO_GIOVANNI: testo definitivo da far validare (art. 59 Codice del Consumo, contenuto digitale) */}
             <span>Chiedo l&apos;accesso immediato ai contenuti digitali e riconosco che, a fornitura iniziata, perdo il diritto di recesso.</span>
           </label>
           <button className="w-full rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white">Procedi al pagamento</button>
@@ -44,7 +43,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
 
       {customer && (
         <form action="/api/portal" method="post">
-          <button className="rounded-lg border border-slate-300 px-4 py-2">Gestisci abbonamento e fatture</button>
+          <button className="rounded-lg border border-slate-300 px-4 py-2">Gestisci abbonamento e ricevute</button>
         </form>
       )}
       <section className="space-y-3 border-t border-slate-200 pt-6">
