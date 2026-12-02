@@ -29,8 +29,8 @@ export function LoginForm() {
       <form onSubmit={magicLink} className="space-y-3">
         <label className="block text-sm font-medium" htmlFor="email">Email</label>
         <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-3 py-3 text-base focus:outline-2 focus:outline-indigo-600" />
-        <button disabled={state === "sending"} className="w-full rounded-lg bg-indigo-600 px-4 py-3 font-semibold text-white disabled:opacity-60">
+          className="w-full rounded-lg border border-slate-300 px-3 py-3 text-base focus:outline-2 focus:outline-brand-600" />
+        <button disabled={state === "sending"} className="w-full rounded-lg bg-brand-600 px-4 py-3 font-semibold text-white disabled:opacity-60">
           {state === "sending" ? "Invio…" : "Inviami il link"}
         </button>
         {state === "error" && <p role="alert" className="text-sm text-red-700">{msg}</p>}

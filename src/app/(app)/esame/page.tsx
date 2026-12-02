@@ -20,10 +20,10 @@ export default async function ExamHome({ searchParams }: { searchParams: Promise
           <label htmlFor="count" className="block text-sm font-medium">Numero di domande</label>
           <input id="count" name="count" type="number" min={config.exam.minQuestions} max={config.exam.maxQuestions} defaultValue={config.exam.minQuestions}
             className="w-28 rounded-lg border border-slate-300 px-3 py-2" />
-          <button className="block rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white">Inizia</button>
+          <button className="block rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white">Inizia</button>
         </form>
       ) : (
-        <div className="mt-6 rounded-lg bg-indigo-50 p-4 text-sm">L&apos;esame simulato è incluso nei piani a pagamento. <Link href="/account" className="font-semibold underline">Scegli un piano</Link></div>
+        <div className="mt-6 rounded-lg bg-brand-50 p-4 text-sm">L&apos;esame simulato è incluso nei piani a pagamento. <Link href="/account" className="font-semibold underline">Scegli un piano</Link></div>
       )}
     </main>
   );

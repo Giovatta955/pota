@@ -18,32 +18,45 @@ export default async function Dashboard() {
   const titleOf = new Map((topics ?? []).map((t) => [t.id as string, t.title as string]));
 
   return (
-    <main className="mx-auto max-w-3xl space-y-8 px-4 py-6">
-      <h1 className="text-2xl font-bold">Ciao{session.email ? `, ${session.email.split("@")[0]}` : ""}</h1>
+    <main className="mx-auto max-w-4xl space-y-8 px-4 py-8">
+      <div>
+        <h1 className="text-3xl font-extrabold tracking-tight">Ciao{session.email ? `, ${session.email.split("@")[0]}` : ""} 👋</h1>
+        <p className="mt-1 text-slate-600">Ecco da dove ripartire oggi.</p>
+      </div>
       {!paid && (
-        <div className="rounded-lg bg-indigo-50 p-4 text-sm">
-          Stai usando la versione gratuita. <Link href="/account" className="font-semibold underline">Sblocca tutto</Link>
+        <div className="flex flex-col items-start justify-between gap-3 rounded-2xl bg-brand-600 p-5 text-white sm:flex-row sm:items-center">
+          <p><b>Stai usando la versione gratuita.</b> <span className="text-brand-100">Sblocca tutti gli argomenti, l&apos;allenatore e gli esami simulati.</span></p>
+          <Link href="/account" className="shrink-0 rounded-xl bg-white px-4 py-2 font-semibold text-brand-700">Sblocca tutto</Link>
         </div>
       )}
-      <section className="grid grid-cols-2 gap-3">
-        <div className="rounded-lg border border-slate-200 p-4"><div className="text-3xl font-bold">{due ?? 0}</div><div className="text-sm text-slate-600">flashcard da ripassare oggi</div></div>
-        <Link href="/allenatore" className="rounded-lg border border-slate-200 p-4"><div className="text-sm text-slate-600">Punti deboli</div><div className="mt-1 font-semibold">Le tue fragilità →</div></Link>
+      <section className="grid gap-4 sm:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5"><div className="text-4xl font-extrabold text-brand-600">{due ?? 0}</div><div className="mt-1 text-sm text-slate-600">flashcard da ripassare oggi</div></div>
+        <Link href="/allenatore" className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-brand-300 hover:shadow-md"><div className="text-sm text-slate-500">Allenatore</div><div className="mt-1 font-semibold group-hover:text-brand-700">Lavora sui punti deboli →</div></Link>
+        <Link href="/esame" className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-brand-300 hover:shadow-md"><div className="text-sm text-slate-500">Esame simulato</div><div className="mt-1 font-semibold group-hover:text-brand-700">Mettiti alla prova →</div></Link>
       </section>
       {(stats ?? []).length > 0 && (
-        <section>
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
           <h2 className="font-semibold">Da rinforzare</h2>
-          <ul className="mt-2 space-y-1 text-sm">
-            {(stats ?? []).map((s) => <li key={s.topic_id as string}>{titleOf.get(s.topic_id as string) ?? s.topic_id} — {Math.round((s.accuracy_ema as number) * 100)}%</li>)}
+          <ul className="mt-3 space-y-3">
+            {(stats ?? []).map((s) => {
+              const pct = Math.round((s.accuracy_ema as number) * 100);
+              return (
+                <li key={s.topic_id as string}>
+                  <Link href={`/argomenti/${s.topic_id}`} className="flex items-center justify-between text-sm font-medium hover:text-brand-700"><span>{titleOf.get(s.topic_id as string) ?? (s.topic_id as string)}</span><span>{pct}%</span></Link>
+                  <div className="mt-1 h-2 rounded-full bg-white"><div className="h-2 rounded-full bg-amber-500" style={{ width: `${pct}%` }} /></div>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}
       <section>
-        <h2 className="font-semibold">Argomenti</h2>
-        <ul className="mt-2 divide-y divide-slate-200 rounded-lg border border-slate-200">
+        <h2 className="text-xl font-bold">Argomenti</h2>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {(topics ?? []).map((t) => (
-            <li key={t.id as string}><Link href={`/argomenti/${t.id}`} className="block px-4 py-3">{t.title as string}</Link></li>
+            <li key={t.id as string}><Link href={`/argomenti/${t.id}`} className="block rounded-2xl border border-slate-200 bg-white px-5 py-4 font-medium transition hover:border-brand-300 hover:text-brand-700 hover:shadow-md">{t.title as string}</Link></li>
           ))}
-          {!(topics ?? []).length && <li className="px-4 py-3 text-sm text-slate-500">Nessun argomento ancora importato.</li>}
+          {!(topics ?? []).length && <li className="text-sm text-slate-500">Nessun argomento ancora importato.</li>}
         </ul>
       </section>
       <form action="/auth/signout" method="post"><button className="text-sm text-slate-500 underline">Esci</button></form>

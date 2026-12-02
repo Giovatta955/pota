@@ -46,7 +46,8 @@ npm run import -- <argomento>
 - [ ] Da telefono: layout, velocità (Lighthouse ≥ 90).
 
 ## 7. Go-live
-1. Compila tutti i `TODO_GIOVANNI` (`npm run preflight -- --live` te li elenca), valida i testi legali, conferma prezzi e `passValidUntil`.
+1. Compila i `TODO_GIOVANNI` rimasti in `src/lib/site.ts` (nome e email del gestore; `npm run preflight -- --live` li elenca). Dopo la revisione dei testi legali imposta `legalReviewed: true`. Se c'è una data del concorso, mettila in `config.prices.passValidUntil`.
+1b. Dominio proprio: in Netlify → Domain management aggiungi il dominio e imposta i DNS indicati; cambia `NEXT_PUBLIC_SITE_URL` in `netlify.toml`; in Supabase → Authentication → URL Configuration aggiorna Site URL e Redirect URL; in Stripe crea il webhook sul nuovo indirizzo (`https://<dominio>/api/webhooks/stripe`) e aggiorna `STRIPE_WEBHOOK_SECRET` su Netlify.
 2. Stripe in **live**: chiave `sk_live_…` → `npm run stripe:setup` con quella chiave; nuovo webhook live + nuovo `STRIPE_WEBHOOK_SECRET`; aggiorna le env su Netlify e ripubblica (Trigger deploy).
 3. `npm run preflight -- --live` deve dire "Nessun blocco".
 4. Un acquisto reale di prova (poi rimborsalo).

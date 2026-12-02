@@ -12,7 +12,7 @@ export function MediaPlayer({ media, title }: { media: ParsedMedia; title: strin
   if (!on)
     return (
       <div className="rounded-lg bg-slate-50 p-4 text-sm">
-        <button onClick={() => setOn(true)} className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white">▶ Riproduci</button>
+        <button onClick={() => setOn(true)} className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white">▶ Riproduci</button>
         <p className="mt-2 text-xs text-slate-500">Il lettore è fornito da {media.provider === "youtube" ? "YouTube" : media.provider === "vimeo" ? "Vimeo" : "Spotify"} e può impostare cookie propri quando lo avvii.</p>
       </div>
     );

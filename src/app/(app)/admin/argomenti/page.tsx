@@ -22,7 +22,7 @@ export default async function AdminTopics() {
             <label className="text-xs">Titolo<br /><input name="title" defaultValue={t.title as string} className={`${input} w-56`} /></label>
             <label className="text-xs">Pos.<br /><input name="position" type="number" defaultValue={t.position as number} className={`${input} w-16`} /></label>
             <label className="text-xs">Peso<br /><input name="exam_weight" type="number" step="0.1" defaultValue={Number(t.exam_weight)} className={`${input} w-16`} /></label>
-            <button className="rounded-lg bg-indigo-600 px-3 py-1 text-sm font-semibold text-white">Salva</button>
+            <button className="rounded-lg bg-brand-600 px-3 py-1 text-sm font-semibold text-white">Salva</button>
             <code className="text-xs text-slate-500">{t.id as string}</code>
           </form>
           <ul className="space-y-2 border-t border-slate-100 pt-3">
@@ -58,7 +58,7 @@ export default async function AdminTopics() {
           <input name="title" placeholder="Titolo" required className={`${input} w-56`} />
           <input name="position" type="number" defaultValue={0} className={`${input} w-16`} aria-label="Posizione" />
           <input name="exam_weight" type="number" step="0.1" defaultValue={1} className={`${input} w-16`} aria-label="Peso" />
-          <button className="rounded-lg bg-indigo-600 px-3 py-1 font-semibold text-white">Crea</button>
+          <button className="rounded-lg bg-brand-600 px-3 py-1 font-semibold text-white">Crea</button>
         </form>
       </section>
     </main>
