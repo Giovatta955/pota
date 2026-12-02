@@ -15,7 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="pb-20 sm:pb-0">
       <div className="hidden border-b border-slate-200 bg-slate-50 sm:block">
         <nav aria-label="Area personale" className="mx-auto flex max-w-4xl gap-2 px-4 py-2 text-sm font-semibold">
-          {NAV.map((n) => <Link key={n.href} href={n.href} className="rounded-full px-4 py-1.5 text-slate-700 hover:bg-white hover:text-indigo-700">{n.label}</Link>)}
+          {NAV.map((n) => <Link key={n.href} href={n.href} className="rounded-full px-4 py-1.5 text-slate-700 hover:bg-white hover:text-brand-700">{n.label}</Link>)}
         </nav>
       </div>
       {children}

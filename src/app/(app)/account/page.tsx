@@ -37,7 +37,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
             <input type="checkbox" name="consent" required className="mt-1" />
             <span>Chiedo l&apos;accesso immediato ai contenuti digitali e riconosco che, a fornitura iniziata, perdo il diritto di recesso.</span>
           </label>
-          <button className="w-full rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white">Procedi al pagamento</button>
+          <button className="w-full rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white">Procedi al pagamento</button>
         </form>
       )}
 

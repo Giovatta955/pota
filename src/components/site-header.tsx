@@ -6,6 +6,7 @@ const NAV = [
   { href: "/#argomenti", label: "Argomenti" },
   { href: "/#come-funziona", label: "Come funziona" },
   { href: "/#prezzi", label: "Prezzi" },
+  { href: "/metodo", label: "Guida ai quiz" },
   { href: "/#faq", label: "Domande" },
 ];
 
@@ -14,15 +15,15 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-bold text-slate-900">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white"><IconBook className="h-5 w-5" /></span>
-          <span className="leading-tight">{site.name}</span>
+          <span className="grid h-9 w-9 place-items-center rounded-2xl bg-brand-600 text-white"><IconBook className="h-5 w-5" /></span>
+          <span className="font-display text-lg leading-tight">{site.name}</span>
         </Link>
         <nav aria-label="Principale" className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-          {NAV.map((n) => <Link key={n.href} href={n.href} className="hover:text-indigo-700">{n.label}</Link>)}
+          {NAV.map((n) => <Link key={n.href} href={n.href} className="hover:text-brand-700">{n.label}</Link>)}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
-          <Link href="/dashboard" className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">Accedi</Link>
-          <Link href="/login" className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">Prova gratis</Link>
+          <Link href="/dashboard" className="rounded-full px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-100">Accedi</Link>
+          <Link href="/login" className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-white hover:bg-black">Prova gratis</Link>
         </div>
         <details className="group relative md:hidden">
           <summary className="list-none rounded-lg p-2 text-slate-700 hover:bg-slate-100 [&::-webkit-details-marker]:hidden" aria-label="Apri il menu"><IconMenu /></summary>
@@ -30,7 +31,7 @@ export function SiteHeader() {
             {NAV.map((n) => <Link key={n.href} href={n.href} className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-50">{n.label}</Link>)}
             <div className="my-2 border-t border-slate-100" />
             <Link href="/dashboard" className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-50">Accedi / Area personale</Link>
-            <Link href="/login" className="mt-1 block rounded-lg bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white">Prova gratis</Link>
+            <Link href="/login" className="mt-1 block rounded-full bg-ink px-3 py-2 text-center text-sm font-semibold text-white">Prova gratis</Link>
           </div>
         </details>
       </div>

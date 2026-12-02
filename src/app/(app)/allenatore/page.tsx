@@ -17,7 +17,7 @@ export default async function Trainer() {
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
       <h1 className="text-2xl font-bold">Le tue fragilità</h1>
-      <Link href="/allenatore/sessione" className="block rounded-lg bg-indigo-600 px-5 py-3 text-center font-semibold text-white">Avvia sessione allenatore</Link>
+      <Link href="/allenatore/sessione" className="block rounded-lg bg-brand-600 px-5 py-3 text-center font-semibold text-white">Avvia sessione allenatore</Link>
       {ranked.length === 0 ? <p className="text-sm text-slate-600">Rispondi a qualche quiz: qui vedrai gli argomenti da rinforzare.</p> : (
         <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200">
           {ranked.map((r) => (

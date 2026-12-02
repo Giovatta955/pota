@@ -15,6 +15,9 @@ import { parseMediaUrl, formatDuration, fileKindFromPath, type ParsedMedia } fro
 
 type Props = { params: Promise<{ topic: string; subtopic: string }>; searchParams: Promise<{ v?: string; l?: string }> };
 
+// colore per livello: dal verde (facile) al rosso, viola per "impossibile"
+const LEVEL_COLORS = ["#16a34a", "#84cc16", "#f59e0b", "#ef4444", "#7c3aed"];
+
 const TABS = [
   { id: "riassunto", label: "Riassunto" },
   { id: "mappa", label: "Mappa" },
@@ -36,12 +39,12 @@ export default async function SubtopicPage({ params, searchParams }: Props) {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-6">
-      <nav className="text-sm text-slate-500" aria-label="Percorso"><Link href="/" className="hover:text-indigo-700">Home</Link> <span aria-hidden="true">/</span> <Link href={`/argomenti/${topic}`} className="hover:text-indigo-700">Sottoargomenti</Link></nav>
+      <nav className="text-sm text-slate-500" aria-label="Percorso"><Link href="/" className="hover:text-brand-700">Home</Link> <span aria-hidden="true">/</span> <Link href={`/argomenti/${topic}`} className="hover:text-brand-700">Sottoargomenti</Link></nav>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{st.title as string}</h1>
       <nav className="sticky top-[61px] z-10 -mx-4 mt-5 flex gap-2 overflow-x-auto bg-white/95 px-4 py-2 backdrop-blur" aria-label="Sezioni">
         {TABS.map((t) => (
           <Link key={t.id} href={`${base}?v=${t.id}`} aria-current={v === t.id ? "page" : undefined}
-            className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${v === t.id ? "bg-indigo-600 text-white shadow-sm" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>{t.label}</Link>
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${v === t.id ? "bg-brand-600 text-white shadow-sm" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>{t.label}</Link>
         ))}
       </nav>
       <div className="mt-6">
@@ -53,12 +56,12 @@ export default async function SubtopicPage({ params, searchParams }: Props) {
 
 function Locked({ loggedIn }: { loggedIn: boolean }) {
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-indigo-50 to-white p-8 text-center ring-1 ring-indigo-100">
-      <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-indigo-600 text-white"><IconLock className="h-6 w-6" /></span>
+    <div className="rounded-2xl bg-gradient-to-br from-brand-50 to-white p-8 text-center ring-1 ring-brand-100">
+      <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-600 text-white"><IconLock className="h-6 w-6" /></span>
       <p className="mt-4 text-lg font-bold">Questo contenuto è riservato agli abbonati</p>
       <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Con un piano sblocchi tutti gli argomenti, l&apos;allenatore sui punti deboli e gli esami simulati.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href={loggedIn ? "/account" : "/login"} className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700">{loggedIn ? "Scegli un piano" : "Accedi o registrati"}</Link>
+        <Link href={loggedIn ? "/account" : "/login"} className="rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700">{loggedIn ? "Scegli un piano" : "Accedi o registrati"}</Link>
         <Link href="/#prezzi" className="rounded-xl bg-white px-5 py-3 font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">Vedi i prezzi</Link>
       </div>
     </div>
@@ -120,9 +123,9 @@ async function Section({ v, level, subtopic, base, userId }: { v: string; level?
           <p className="mb-3 text-sm text-slate-600">Scegli la difficoltà: conviene partire dal livello 1 e salire.</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[["Facile", "Definizioni e concetti base"], ["Medio", "Collegamenti tra concetti"], ["Difficile", "Casi pratici a scuola"], ["Molto difficile", "Norme, date e distinzioni sottili"], ["Impossibile", "Le domande più insidiose"]].map(([name, hint], i) => (
-              <Link key={name} href={`${base}?v=quiz&l=${i + 1}`} className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-indigo-300 hover:shadow-md">
-                <span className="flex items-end gap-0.5" aria-hidden="true">{[0, 1, 2, 3, 4].map((b) => <span key={b} className={`w-1.5 rounded-sm ${b <= i ? "bg-indigo-600" : "bg-slate-200"}`} style={{ height: 8 + b * 4 }} />)}</span>
-                <span><span className="block font-semibold group-hover:text-indigo-700">Livello {i + 1} · {name}</span><span className="text-sm text-slate-500">{hint}</span></span>
+              <Link key={name} href={`${base}?v=quiz&l=${i + 1}`} className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 hover:shadow-md">
+                <span className="flex items-end gap-0.5" aria-hidden="true">{[0, 1, 2, 3, 4].map((b) => <span key={b} className="w-1.5 rounded-sm" style={{ height: 8 + b * 4, background: b <= i ? LEVEL_COLORS[i] : "#e2e8f0" }} />)}</span>
+                <span><span className="block font-semibold group-hover:text-brand-700">Livello {i + 1} · {name}</span><span className="text-sm text-slate-500">{hint}</span></span>
               </Link>
             ))}
           </div>
@@ -139,7 +142,7 @@ async function Section({ v, level, subtopic, base, userId }: { v: string; level?
     <article className="space-y-6">
       <SummaryView markdown={data.markdown as string} />
       {points.length > 0 && (
-        <aside className="rounded-lg bg-indigo-50 p-4"><h2 className="font-semibold">Punti chiave</h2>
+        <aside className="rounded-lg bg-brand-50 p-4"><h2 className="font-semibold">Punti chiave</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{points.map((p, i) => <li key={i}>{p}</li>)}</ul></aside>
       )}
     </article>
