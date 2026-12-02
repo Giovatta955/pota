@@ -14,5 +14,7 @@ export const site = {
   seller: "Stripe, tramite il servizio Managed Payments",
   // false finché un consulente non ha rivisto i testi legali: mostra l'avviso "bozza" nelle pagine legali.
   legalReviewed: false,
+  // numeri mostrati in home (aggiornali dopo ogni caricamento di contenuti)
+  stats: { questions: 3969, flashcards: 1820, subtopics: 56, levels: 5 },
   updated: "2026-12-02",
 } as const;

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
+import { IconArrow, IconLock } from "@/components/icons";
 
 type Props = { params: Promise<{ topic: string }> };
 
@@ -20,19 +21,41 @@ export default async function TopicPage({ params }: Props) {
   const { data: t } = await supabase.from("topics").select("id,title").eq("id", topic).maybeSingle();
   if (!t) notFound();
   const { data: subs } = await supabase.from("subtopics").select("id,title,is_free").eq("topic_id", topic).order("position");
+  const list = subs ?? [];
+  const anyLocked = list.some((s) => !s.is_free);
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold">{t.title as string}</h1>
-      <ul className="mt-6 divide-y divide-slate-200 rounded-lg border border-slate-200">
-        {(subs ?? []).map((s) => (
-          <li key={s.id as string}>
-            <Link href={`/argomenti/${topic}/${s.id}`} className="flex items-center justify-between px-4 py-3">
-              <span>{s.title as string}</span>
-              <span className={`text-xs ${s.is_free ? "text-emerald-700" : "text-slate-500"}`}>{s.is_free ? "Gratis" : "🔒 Premium"}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <main>
+      <section className="bg-gradient-to-b from-indigo-50 to-white">
+        <div className="mx-auto max-w-5xl px-4 py-10">
+          <nav className="text-sm text-slate-500" aria-label="Percorso"><Link href="/" className="hover:text-indigo-700">Home</Link> <span aria-hidden="true">/</span> <Link href="/#argomenti" className="hover:text-indigo-700">Argomenti</Link></nav>
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight">{t.title as string}</h1>
+          <p className="mt-2 text-slate-600">{list.length} sottoargomenti, ognuno con riassunto, mappa, flashcard e quiz a 5 livelli.</p>
+        </div>
+      </section>
+      <div className="mx-auto max-w-5xl px-4 py-8">
+        <ol className="grid gap-4 sm:grid-cols-2">
+          {list.map((s, i) => (
+            <li key={s.id as string}>
+              <Link href={`/argomenti/${topic}/${s.id}`} className="group flex h-full items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-indigo-50 font-bold text-indigo-700">{i + 1}</span>
+                <span className="flex-1">
+                  <span className="block font-semibold group-hover:text-indigo-700">{s.title as string}</span>
+                  <span className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${s.is_free ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>
+                    {s.is_free ? "Gratis" : <><IconLock /> Premium</>}
+                  </span>
+                </span>
+                <span className="mt-1 text-indigo-600 opacity-0 transition group-hover:opacity-100"><IconArrow /></span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        {anyLocked && (
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-indigo-600 p-6 text-white sm:flex-row sm:items-center">
+            <p><b>Vuoi sbloccare tutti gli argomenti?</b> <span className="text-indigo-100">Con un piano hai anche l&apos;allenatore e gli esami simulati.</span></p>
+            <Link href="/#prezzi" className="shrink-0 rounded-xl bg-white px-5 py-2.5 font-semibold text-indigo-700 hover:bg-indigo-50">Vedi i prezzi</Link>
+          </div>
+        )}
+      </div>
     </main>
   );
 }

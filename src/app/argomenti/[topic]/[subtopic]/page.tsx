@@ -10,6 +10,7 @@ import { Flashcards } from "@/components/flashcards";
 import { Quiz } from "@/components/quiz";
 import { shuffle } from "@/lib/trainer/stats";
 import { MediaPlayer } from "@/components/media-player";
+import { IconLock } from "@/components/icons";
 import { parseMediaUrl, formatDuration, fileKindFromPath, type ParsedMedia } from "@/lib/media";
 
 type Props = { params: Promise<{ topic: string; subtopic: string }>; searchParams: Promise<{ v?: string; l?: string }> };
@@ -34,13 +35,13 @@ export default async function SubtopicPage({ params, searchParams }: Props) {
   const base = `/argomenti/${topic}/${subtopic}`;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6">
-      <Link href={`/argomenti/${topic}`} className="text-sm text-slate-500">← Sottoargomenti</Link>
-      <h1 className="mt-2 text-2xl font-bold">{st.title as string}</h1>
-      <nav className="mt-4 flex gap-1 overflow-x-auto border-b border-slate-200" aria-label="Sezioni">
+    <main className="mx-auto max-w-4xl px-4 py-6">
+      <nav className="text-sm text-slate-500" aria-label="Percorso"><Link href="/" className="hover:text-indigo-700">Home</Link> <span aria-hidden="true">/</span> <Link href={`/argomenti/${topic}`} className="hover:text-indigo-700">Sottoargomenti</Link></nav>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{st.title as string}</h1>
+      <nav className="sticky top-[61px] z-10 -mx-4 mt-5 flex gap-2 overflow-x-auto bg-white/95 px-4 py-2 backdrop-blur" aria-label="Sezioni">
         {TABS.map((t) => (
           <Link key={t.id} href={`${base}?v=${t.id}`} aria-current={v === t.id ? "page" : undefined}
-            className={`whitespace-nowrap px-4 py-2 text-sm font-medium ${v === t.id ? "border-b-2 border-indigo-600 text-indigo-700" : "text-slate-600"}`}>{t.label}</Link>
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${v === t.id ? "bg-indigo-600 text-white shadow-sm" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>{t.label}</Link>
         ))}
       </nav>
       <div className="mt-6">
@@ -52,12 +53,14 @@ export default async function SubtopicPage({ params, searchParams }: Props) {
 
 function Locked({ loggedIn }: { loggedIn: boolean }) {
   return (
-    <div className="rounded-xl border border-slate-200 p-6 text-center">
-      <p className="font-semibold">Contenuto Premium 🔒</p>
-      <p className="mt-1 text-sm text-slate-600">Sblocca tutti gli argomenti, l&apos;allenatore e gli esami simulati.</p>
-      <Link href={loggedIn ? "/account" : "/login"} className="mt-4 inline-block rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white">
-        {loggedIn ? "Scegli un piano" : "Accedi per iniziare"}
-      </Link>
+    <div className="rounded-2xl bg-gradient-to-br from-indigo-50 to-white p-8 text-center ring-1 ring-indigo-100">
+      <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-indigo-600 text-white"><IconLock className="h-6 w-6" /></span>
+      <p className="mt-4 text-lg font-bold">Questo contenuto è riservato agli abbonati</p>
+      <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Con un piano sblocchi tutti gli argomenti, l&apos;allenatore sui punti deboli e gli esami simulati.</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <Link href={loggedIn ? "/account" : "/login"} className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700">{loggedIn ? "Scegli un piano" : "Accedi o registrati"}</Link>
+        <Link href="/#prezzi" className="rounded-xl bg-white px-5 py-3 font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">Vedi i prezzi</Link>
+      </div>
     </div>
   );
 }
@@ -114,10 +117,13 @@ async function Section({ v, level, subtopic, base, userId }: { v: string; level?
     if (!(lv >= 1 && lv <= 5))
       return (
         <div>
-          <p className="mb-3 text-sm text-slate-600">Scegli la difficoltà:</p>
-          <div className="grid grid-cols-1 gap-2">
-            {["Facile", "Medio", "Difficile", "Molto difficile", "Impossibile"].map((name, i) => (
-              <Link key={name} href={`${base}?v=quiz&l=${i + 1}`} className="rounded-lg border border-slate-300 px-4 py-3">L{i + 1} · {name}</Link>
+          <p className="mb-3 text-sm text-slate-600">Scegli la difficoltà: conviene partire dal livello 1 e salire.</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[["Facile", "Definizioni e concetti base"], ["Medio", "Collegamenti tra concetti"], ["Difficile", "Casi pratici a scuola"], ["Molto difficile", "Norme, date e distinzioni sottili"], ["Impossibile", "Le domande più insidiose"]].map(([name, hint], i) => (
+              <Link key={name} href={`${base}?v=quiz&l=${i + 1}`} className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-indigo-300 hover:shadow-md">
+                <span className="flex items-end gap-0.5" aria-hidden="true">{[0, 1, 2, 3, 4].map((b) => <span key={b} className={`w-1.5 rounded-sm ${b <= i ? "bg-indigo-600" : "bg-slate-200"}`} style={{ height: 8 + b * 4 }} />)}</span>
+                <span><span className="block font-semibold group-hover:text-indigo-700">Livello {i + 1} · {name}</span><span className="text-sm text-slate-500">{hint}</span></span>
+              </Link>
             ))}
           </div>
         </div>

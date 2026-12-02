@@ -9,7 +9,7 @@ export function SiteFooter() {
   const o = site.operator;
   const owner = [o.name, o.vat && `P.IVA ${o.vat}`, o.address, o.email].filter(Boolean).join(" · ");
   return (
-    <footer className="mx-auto mt-16 max-w-3xl border-t border-slate-200 px-4 py-8 text-xs text-slate-500">
+    <footer className="mx-auto mt-16 max-w-6xl border-t border-slate-200 px-4 py-8 text-xs text-slate-500">
       <nav aria-label="Pagine legali" className="flex flex-wrap gap-x-4 gap-y-2">
         {LINKS.map(([href, label]) => <Link key={href} href={href} className="underline">{label}</Link>)}
       </nav>

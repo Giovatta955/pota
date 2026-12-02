@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import { LoginForm } from "./login-form";
+import { getSession } from "@/lib/auth";
 
 export const metadata = { title: "Accedi" };
 
@@ -8,6 +10,7 @@ const ERRORI: Record<string, string> = {
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ errore?: string }> }) {
   const { errore } = await searchParams;
+  if (await getSession()) redirect("/dashboard"); // già connesso: vai all'area personale
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-sm flex-col justify-center px-4 py-10">
       <h1 className="text-2xl font-bold">Accedi</h1>
