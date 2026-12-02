@@ -52,7 +52,8 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [x] Sezione "Podcast e video" per sottoargomento + gestione da `/admin/media` — richiede `0002_media.sql` (2026-11-04)
 - [x] Upload file (NotebookLM) in bucket privato con link firmati e paywall via RLS — `0003_media_storage.sql` (2026-11-04)
 - [x] Eseguite `0002_media.sql` e `0003_media_storage.sql` su Supabase, RLS verificata (2026-11-04)
-- [ ] Verificare termini d'uso NotebookLM (uso commerciale) e che l'input siano i riassunti originali, non fonti protette (Giovanni)
+- [x] Preparati 56 documenti per NotebookLM dai riassunti del sito (non dalle slide), con procedura e istruzioni per podcast e video (2026-12-02)
+- [ ] NotebookLM: Google non rivendica la proprietà dei contenuti generati, ma l'uso commerciale con account personale non è esplicito nei termini; usare un account personale (non scolastico), ascoltare ogni episodio prima di pubblicarlo e indicare "voci generate con IA" (Giovanni)
 
 - [x] Piano gratuito: pulizia storico, pannello `/admin/spazio`, backup settimanale cifrato, avviso WAV — `0004_free_tier.sql` (2026-11-04)
 - [x] Eseguita `0004_free_tier.sql` su Supabase: pulizia settimanale attiva (job 1) (2026-11-09)
