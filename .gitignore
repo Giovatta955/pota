@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+sources/*
+!sources/.gitkeep
+content/generated/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# versione PHP: segreti e contenuti fuori dal repo
+php/app/config.php
+php/sql/contenuti.sql*
