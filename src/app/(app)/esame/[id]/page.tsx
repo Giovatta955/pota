@@ -38,7 +38,7 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
       <h1 className="text-2xl font-bold">Risultato</h1>
-      <div className="rounded-xl bg-indigo-50 p-6 text-center">
+      <div className="rounded-xl bg-brand-50 p-6 text-center">
         <div className="text-5xl font-bold">{Math.round(g.score * 100)}%</div>
         <div className="mt-1 text-sm text-slate-600">{g.right} corrette · {g.wrong} errate · {g.blank} senza risposta su {g.total}</div>
       </div>

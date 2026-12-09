@@ -20,7 +20,7 @@ function textOf(node: unknown): string {
 }
 
 const components: Components = {
-  h2: ({ children }) => <h2 className="mt-8 border-b border-slate-200 pb-1 text-xl font-bold text-indigo-900">{children}</h2>,
+  h2: ({ children }) => <h2 className="mt-8 border-b border-slate-200 pb-1 text-xl font-bold text-brand-900">{children}</h2>,
   h3: ({ children }) => <h3 className="mt-5 text-lg font-semibold text-slate-900">{children}</h3>,
   p: ({ children }) => <p className="leading-relaxed">{children}</p>,
   ul: ({ children }) => <ul className="list-disc space-y-1 pl-6">{children}</ul>,
@@ -31,7 +31,7 @@ const components: Components = {
   td: ({ children }) => <td className="border border-slate-300 px-2 py-1.5 align-top">{children}</td>,
   blockquote: ({ children }) => {
     const t = textOf(children).trim();
-    const cls = CALLOUTS.find(([re]) => re.test(t))?.[1] ?? "border-indigo-300 bg-indigo-50";
+    const cls = CALLOUTS.find(([re]) => re.test(t))?.[1] ?? "border-brand-300 bg-brand-50";
     return <blockquote className={`space-y-2 rounded-r-lg border-l-4 px-4 py-3 ${cls}`}>{children}</blockquote>;
   },
 };

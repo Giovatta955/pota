@@ -52,12 +52,27 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [x] Sezione "Podcast e video" per sottoargomento + gestione da `/admin/media` — richiede `0002_media.sql` (2026-11-04)
 - [x] Upload file (NotebookLM) in bucket privato con link firmati e paywall via RLS — `0003_media_storage.sql` (2026-11-04)
 - [x] Eseguite `0002_media.sql` e `0003_media_storage.sql` su Supabase, RLS verificata (2026-11-04)
-- [ ] Verificare termini d'uso NotebookLM (uso commerciale) e che l'input siano i riassunti originali, non fonti protette (Giovanni)
+- [x] Preparati 56 documenti per NotebookLM dai riassunti del sito (non dalle slide), con procedura e istruzioni per podcast e video (2026-12-02)
+- [ ] NotebookLM: Google non rivendica la proprietà dei contenuti generati, ma l'uso commerciale con account personale non è esplicito nei termini; usare un account personale (non scolastico), ascoltare ogni episodio prima di pubblicarlo e indicare "voci generate con IA" (Giovanni)
 
 - [x] Piano gratuito: pulizia storico, pannello `/admin/spazio`, backup settimanale cifrato, avviso WAV — `0004_free_tier.sql` (2026-11-04)
 - [x] Eseguita `0004_free_tier.sql` su Supabase: pulizia settimanale attiva (job 1) (2026-11-09)
 - [ ] Segreti GitHub per il backup: `SUPABASE_DB_URL`, `BACKUP_PASSPHRASE` (Giovanni)
 - [ ] SMTP gratuito (es. Resend) in Supabase prima del lancio (Giovanni)
+
+## Lancio ufficiale (decisioni del 2026-12-02)
+- [x] Modello di vendita: Stripe Managed Payments (Stripe venditore). Testi di termini, privacy, recesso, footer e home riscritti di conseguenza; prezzi confermati (9,90 €/mese, pass 39 €); pass di 12 mesi finché non c'è la data del concorso (2026-12-02)
+- [ ] Nome e email del gestore in `src/lib/site.ts` (Giovanni)
+- [ ] Dominio: acquisto (Giovanni), poi collegamento Netlify, Supabase, Stripe (Claude, vedi DEPLOY.md §7)
+- [ ] Attivazione Managed Payments e chiavi live su Stripe; rotazione delle chiavi esposte (Giovanni)
+- [ ] Revisione dei testi legali da parte di un consulente, poi `legalReviewed: true`
+- [ ] Pubblicazione con commit `[deploy]` dopo i punti sopra
+
+## Piattaforma multi-corso (2026-12-09)
+- [x] Home trasformata in pagina dei corsi (StudioKore): TFA Sostegno in /tfa-sostegno, Concorso docenti "in arrivo" in /concorso-docenti; elenco corsi in `src/lib/site.ts`
+- [x] Accesso con email e password (registrazione, recupero password); pulsanti Google e Facebook nascosti finché i provider non sono attivi in Supabase (compaiono da soli)
+- [ ] Nome definitivo della piattaforma e contenuti del corso Concorso docenti (Giovanni)
+- [ ] Prezzi: decidere se l'abbonamento vale per tutti i corsi o per singolo corso
 
 ## Fase 7 — Deploy
 - [x] Preparazione deploy: `DEPLOY.md`, `npm run preflight`, header di sicurezza, CI GitHub (2026-11-04)

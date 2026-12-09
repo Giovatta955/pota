@@ -4,6 +4,7 @@ import { siteOrigin } from "@/lib/site-origin";
 import { NextResponse } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
+import { safeNext } from "@/lib/auth-redirect";
 
 const TYPES: EmailOtpType[] = ["email", "magiclink", "signup", "invite", "recovery", "email_change"];
 
@@ -15,7 +16,8 @@ export async function GET(request: Request) {
   if (tokenHash && type && TYPES.includes(type)) {
     const supabase = await createClient();
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
-    if (!error) return NextResponse.redirect(`${origin}/dashboard`);
+    const fallback = type === "recovery" ? "/reimposta-password" : "/dashboard";
+    if (!error) return NextResponse.redirect(`${origin}${safeNext(searchParams.get("next"), fallback)}`);
   }
   return NextResponse.redirect(`${origin}/login?errore=link`);
 }
