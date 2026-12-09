@@ -68,7 +68,7 @@ export default async function Home() {
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] sm:text-6xl">Il TFA sostegno è una gara a punti. <span className="highlight">Allenati</span> per vincerla.</h1>
             <p className="mt-6 max-w-xl text-lg text-slate-700">Riassunti, mappe, flashcard e quiz a cinque livelli con un percorso già pronto: sai sempre cosa studiare, in che ordine e dove sei debole.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/login" className={btnPrimary}>Inizia gratis <IconArrow /></Link>
+              <Link href="/login?modo=registrati" className={btnPrimary}>Inizia gratis <IconArrow /></Link>
               <Link href="#come-funziona" className={btnSecondary}>Scopri il metodo</Link>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-700">
@@ -223,7 +223,7 @@ export default async function Home() {
         <div className="grid-paper-dark mx-auto max-w-6xl rounded-3xl bg-brand-700 px-6 py-14 text-center text-white">
           <h2 className="text-3xl font-extrabold sm:text-4xl">Inizia oggi, <span className="highlight-block">un quiz alla volta</span></h2>
           <p className="mx-auto mt-4 max-w-xl text-brand-100">Crea l&apos;account in 30 secondi e prova gratis un argomento completo.</p>
-          <Link href="/login" className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3 font-semibold text-ink hover:brightness-95">Prova gratis <IconArrow /></Link>
+          <Link href="/login?modo=registrati" className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3 font-semibold text-ink hover:brightness-95">Prova gratis <IconArrow /></Link>
         </div>
       </section>
     </main>
@@ -240,7 +240,7 @@ function Plan({ name, price, note, items, excluded = [], cta, highlight = false 
         {items.map((i) => <li key={i} className="flex gap-2"><span className="mt-0.5 text-brand-600"><IconCheck /></span>{i}</li>)}
         {excluded.map((i) => <li key={i} className="flex gap-2 text-slate-400 line-through"><span className="mt-0.5 w-5 text-center no-underline" aria-hidden="true">✕</span>{i}</li>)}
       </ul>
-      <Link href="/login" className={`mt-auto pt-6`}><span className={`block rounded-full px-4 py-3 text-center font-semibold ${highlight ? "bg-ink text-white hover:bg-black" : "border-2 border-ink hover:bg-ink hover:text-white"}`}>{cta}</span></Link>
+      <Link href="/login?modo=registrati" className={`mt-auto pt-6`}><span className={`block rounded-full px-4 py-3 text-center font-semibold ${highlight ? "bg-ink text-white hover:bg-black" : "border-2 border-ink hover:bg-ink hover:text-white"}`}>{cta}</span></Link>
     </div>
   );
 }

@@ -11,7 +11,7 @@ export default function Privacy() {
       <p>{o.name}{o.vat ? `, P.IVA ${o.vat}` : ""}{o.address ? `, ${o.address}` : ""}. Contatto: {o.email}.</p>
       <h2>Dati che trattiamo</h2>
       <ul>
-        <li>Email, per l&apos;accesso con link magico (o account Google, se scelto).</li>
+        <li>Email e password (conservata solo in forma cifrata) oppure, se scegli di accedere con Google o Facebook, nome, email e immagine del profilo che il social ci trasmette. Non riceviamo la tua password del social né pubblichiamo nulla a tuo nome.</li>
         <li>Dati di studio: risposte ai quiz, esiti degli esami, progressi delle flashcard, segnalazioni inviate.</li>
         <li>Stato dell&apos;abbonamento (piano, scadenza, identificativo cliente Stripe). I dati di pagamento e di fatturazione sono raccolti direttamente da Stripe e non transitano dai nostri server.</li>
       </ul>
