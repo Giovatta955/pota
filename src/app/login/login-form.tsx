@@ -2,15 +2,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import type { SocialProviders } from "@/lib/auth-providers";
 
 type Mode = "accedi" | "registrati" | "recupero" | "link";
 type Status = { kind: "idle" | "busy" | "ok" | "error"; text?: string };
 
-// I pulsanti social compaiono solo quando il provider è configurato in Supabase (vedi DEPLOY.md).
-const SOCIAL = {
-  google: process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "1",
-  facebook: process.env.NEXT_PUBLIC_FACEBOOK_LOGIN === "1",
-};
 const MIN_PASSWORD = 8;
 
 function italian(message: string): string {
@@ -24,7 +20,7 @@ function italian(message: string): string {
   return "Qualcosa non ha funzionato. Riprova tra poco.";
 }
 
-export function LoginForm({ initialMode = "accedi" }: { initialMode?: Mode }) {
+export function LoginForm({ initialMode = "accedi", social: active }: { initialMode?: Mode; social: SocialProviders }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
@@ -86,21 +82,17 @@ export function LoginForm({ initialMode = "accedi" }: { initialMode?: Mode }) {
         </div>
       )}
 
-      {(SOCIAL.google || SOCIAL.facebook) && (mode === "accedi" || mode === "registrati") && (
+      {(mode === "accedi" || mode === "registrati") && (
         <>
           <div className="space-y-3">
-            {SOCIAL.google && (
-              <button type="button" disabled={busy} onClick={() => social("google")}
-                className="flex w-full items-center justify-center gap-3 rounded-full border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60">
-                <GoogleLogo /> Continua con Google
-              </button>
-            )}
-            {SOCIAL.facebook && (
-              <button type="button" disabled={busy} onClick={() => social("facebook")}
-                className="flex w-full items-center justify-center gap-3 rounded-full bg-[#1877F2] px-4 py-3 font-semibold text-white hover:bg-[#166FE5] disabled:opacity-60">
-                <FacebookLogo /> Continua con Facebook
-              </button>
-            )}
+            <button type="button" disabled={busy || !active.google} onClick={() => social("google")} title={active.google ? undefined : "Presto disponibile"}
+              className="flex w-full items-center justify-center gap-3 rounded-full border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50">
+              <GoogleLogo /> Continua con Google{!active.google && <span className="text-xs font-normal">(presto)</span>}
+            </button>
+            <button type="button" disabled={busy || !active.facebook} onClick={() => social("facebook")} title={active.facebook ? undefined : "Presto disponibile"}
+              className="flex w-full items-center justify-center gap-3 rounded-full bg-[#1877F2] px-4 py-3 font-semibold text-white hover:bg-[#166FE5] disabled:cursor-not-allowed disabled:opacity-50">
+              <FacebookLogo /> Continua con Facebook{!active.facebook && <span className="text-xs font-normal">(presto)</span>}
+            </button>
           </div>
           <div className="flex items-center gap-3 text-xs text-slate-500"><span className="h-px flex-1 bg-slate-200" />oppure con l&apos;email<span className="h-px flex-1 bg-slate-200" /></div>
         </>

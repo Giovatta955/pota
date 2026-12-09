@@ -14,9 +14,6 @@
   NEXT_PUBLIC_SUPABASE_URL = "https://kyjcoscljfrqeiittagh.supabase.co"
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_gTS0do9EtREJQnBuXY9JwA_fEKD3JeH"
   NEXT_PUBLIC_SITE_URL = "https://studiokore.netlify.app"
-  # Pulsanti di accesso social: metti "1" solo dopo aver configurato il provider in Supabase (DEPLOY.md, sezione Accesso).
-  NEXT_PUBLIC_GOOGLE_LOGIN = "0"
-  NEXT_PUBLIC_FACEBOOK_LOGIN = "0"
 
 # Runtime Next.js di Netlify (SSR, server actions, proxy). Dichiarato esplicitamente perché
 # il progetto è stato creato da un branch senza Next.js e il rilevamento automatico non l'ha attivato.
