@@ -8,7 +8,7 @@ export default function Termini() {
   return (
     <LegalPage title="Termini di servizio">
       <h2>1. Il servizio</h2>
-      <p>{site.name}, gestito da {o.name}, offre materiali di studio digitali (riassunti, mappe, flashcard, quiz, simulazioni d&apos;esame) per la preparazione al TFA e ai concorsi per il sostegno. Il servizio ha finalità di studio e non garantisce il superamento di alcuna prova.</p>
+      <p>{site.name}, gestito da {o.name}, offre materiali di studio digitali (riassunti, mappe, flashcard, quiz, simulazioni d&apos;esame) per la preparazione al TFA sostegno e ai concorsi della scuola. Il servizio ha finalità di studio e non garantisce il superamento di alcuna prova.</p>
       <h2>2. Account</h2>
       <p>Per usare il servizio serve un account personale, creato con la tua email. L&apos;account non è cedibile e non può essere condiviso con altre persone.</p>
       <h2>3. Piani e prezzi</h2>

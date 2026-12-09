@@ -1,5 +1,5 @@
 // Quali accessi social sono attivi in Supabase: letto dalle impostazioni pubbliche di Auth (cache 5 minuti),
-// così i pulsanti si attivano da soli quando configuri Google o Facebook nel pannello di Supabase.
+// così i pulsanti compaiono da soli quando configuri Google o Facebook nel pannello di Supabase.
 export type SocialProviders = { google: boolean; facebook: boolean };
 
 export async function getSocialProviders(): Promise<SocialProviders> {

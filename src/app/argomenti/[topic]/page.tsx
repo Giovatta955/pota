@@ -27,7 +27,7 @@ export default async function TopicPage({ params }: Props) {
     <main>
       <section className="bg-gradient-to-b from-brand-50 to-white">
         <div className="mx-auto max-w-5xl px-4 py-10">
-          <nav className="text-sm text-slate-500" aria-label="Percorso"><Link href="/" className="hover:text-brand-700">Home</Link> <span aria-hidden="true">/</span> <Link href="/#argomenti" className="hover:text-brand-700">Argomenti</Link></nav>
+          <nav className="text-sm text-slate-500" aria-label="Percorso"><Link href="/" className="hover:text-brand-700">Home</Link> <span aria-hidden="true">/</span> <Link href="/tfa-sostegno#argomenti" className="hover:text-brand-700">TFA Sostegno</Link></nav>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight">{t.title as string}</h1>
           <p className="mt-2 text-slate-600">{list.length} sottoargomenti, ognuno con riassunto, mappa, flashcard e quiz a 5 livelli.</p>
         </div>
@@ -52,7 +52,7 @@ export default async function TopicPage({ params }: Props) {
         {anyLocked && (
           <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-brand-600 p-6 text-white sm:flex-row sm:items-center">
             <p><b>Vuoi sbloccare tutti gli argomenti?</b> <span className="text-brand-100">Con un piano hai anche l&apos;allenatore e gli esami simulati.</span></p>
-            <Link href="/#prezzi" className="shrink-0 rounded-xl bg-white px-5 py-2.5 font-semibold text-brand-700 hover:bg-brand-50">Vedi i prezzi</Link>
+            <Link href="/tfa-sostegno#prezzi" className="shrink-0 rounded-xl bg-white px-5 py-2.5 font-semibold text-brand-700 hover:bg-brand-50">Vedi i prezzi</Link>
           </div>
         )}
       </div>

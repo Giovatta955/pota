@@ -68,6 +68,12 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [ ] Revisione dei testi legali da parte di un consulente, poi `legalReviewed: true`
 - [ ] Pubblicazione con commit `[deploy]` dopo i punti sopra
 
+## Piattaforma multi-corso (2026-12-09)
+- [x] Home trasformata in pagina dei corsi (StudioKore): TFA Sostegno in /tfa-sostegno, Concorso docenti "in arrivo" in /concorso-docenti; elenco corsi in `src/lib/site.ts`
+- [x] Accesso con email e password (registrazione, recupero password); pulsanti Google e Facebook nascosti finché i provider non sono attivi in Supabase (compaiono da soli)
+- [ ] Nome definitivo della piattaforma e contenuti del corso Concorso docenti (Giovanni)
+- [ ] Prezzi: decidere se l'abbonamento vale per tutti i corsi o per singolo corso
+
 ## Fase 7 — Deploy
 - [x] Preparazione deploy: `DEPLOY.md`, `npm run preflight`, header di sicurezza, CI GitHub (2026-11-04)
 - [x] Scelto Netlify free (uso commerciale ammesso; Vercel Hobby no) + `netlify.toml` con pubblicazione solo su commit `[deploy]` (2026-11-04)

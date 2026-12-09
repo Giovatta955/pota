@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — quiz, flashcard e simulazioni`, template: `%s · ${site.name}` },
+  title: { default: `${site.name} — preparazione a TFA sostegno e concorso docenti`, template: `%s · ${site.name}` },
   description: site.description,
   openGraph: { type: "website", locale: "it_IT", siteName: site.name, title: site.name, description: site.description },
 };

@@ -53,7 +53,7 @@ npm run import -- <argomento>
 4. Un acquisto reale di prova (poi rimborsalo).
 
 ## Accesso con Google e Facebook
-Email e password sono già attivi. I pulsanti Google e Facebook sono sempre visibili: restano grigi ("presto") finché il provider non è attivo in Supabase, poi si attivano da soli entro 5 minuti, senza ripubblicare il sito. In entrambi i casi l'indirizzo di ritorno da indicare è `https://kyjcoscljfrqeiittagh.supabase.co/auth/v1/callback`.
+Email e password sono già attivi. I pulsanti Google e Facebook compaiono da soli (entro 5 minuti, senza ripubblicare il sito) appena il provider è attivo in Supabase; finché non lo è restano nascosti. In entrambi i casi l'indirizzo di ritorno da indicare è `https://kyjcoscljfrqeiittagh.supabase.co/auth/v1/callback`.
 
 **Google** (gratis)
 1. console.cloud.google.com → nuovo progetto → "API e servizi" → "Schermata consenso OAuth": tipo Esterno, nome del sito, email di assistenza, dominio `studiokore.netlify.app`, link a privacy e termini. Ambiti: email, profile, openid. Pubblica l'app ("In produzione").

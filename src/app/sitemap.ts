@@ -6,7 +6,7 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = site.url;
-  const fixed = ["", "/login", "/metodo", "/privacy", "/cookie", "/termini", "/recesso", "/disclaimer"].map((p) => ({ url: `${base}${p}` }));
+  const fixed = ["", "/login", "/tfa-sostegno", "/concorso-docenti", "/metodo", "/privacy", "/cookie", "/termini", "/recesso", "/disclaimer"].map((p) => ({ url: `${base}${p}` }));
   const db = createPublicClient();
   if (!db) return fixed;
   const [{ data: topics }, { data: subs }] = await Promise.all([

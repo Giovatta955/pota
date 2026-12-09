@@ -3,9 +3,9 @@ import { site } from "@/lib/site";
 import { IconBook, IconMenu } from "./icons";
 
 const NAV = [
-  { href: "/#argomenti", label: "Argomenti" },
-  { href: "/#come-funziona", label: "Come funziona" },
-  { href: "/#prezzi", label: "Prezzi" },
+  { href: "/tfa-sostegno", label: "TFA Sostegno" },
+  { href: "/concorso-docenti", label: "Concorso docenti" },
+  { href: "/tfa-sostegno#prezzi", label: "Prezzi" },
   { href: "/metodo", label: "Guida ai quiz" },
   { href: "/#faq", label: "Domande" },
 ];

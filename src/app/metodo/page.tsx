@@ -109,7 +109,7 @@ export default function Metodo() {
         </ul>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/argomenti/legislazione-inclusione" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-white hover:bg-black">Prova con l&apos;argomento gratuito <IconArrow /></Link>
-          <Link href="/#prezzi" className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-2.5 font-semibold hover:bg-ink hover:text-white">Vedi i piani</Link>
+          <Link href="/tfa-sostegno#prezzi" className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-2.5 font-semibold hover:bg-ink hover:text-white">Vedi i piani</Link>
         </div>
       </section>
     </main>

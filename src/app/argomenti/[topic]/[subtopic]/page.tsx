@@ -62,7 +62,7 @@ function Locked({ loggedIn }: { loggedIn: boolean }) {
       <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Con un piano sblocchi tutti gli argomenti, l&apos;allenatore sui punti deboli e gli esami simulati.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link href={loggedIn ? "/account" : "/login"} className="rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700">{loggedIn ? "Scegli un piano" : "Accedi o registrati"}</Link>
-        <Link href="/#prezzi" className="rounded-xl bg-white px-5 py-3 font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">Vedi i prezzi</Link>
+        <Link href="/tfa-sostegno#prezzi" className="rounded-xl bg-white px-5 py-3 font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">Vedi i prezzi</Link>
       </div>
     </div>
   );
