@@ -2,26 +2,31 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
+import { courseOf, getCourses } from "@/lib/courses";
 
 type Props = { params: Promise<{ topic: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { topic } = await params;
   const supabase = await createClient();
-  const { data } = await supabase.from("topics").select("title").eq("id", topic).maybeSingle();
+  const { data } = await supabase.from("topics").select("*").eq("id", topic).maybeSingle();
   if (!data) return {};
+  const course = (await getCourses(supabase)).find((c) => c.id === courseOf(data));
   const title = `${data.title} — riassunto, mappa, flashcard e quiz`;
-  return { title, description: `Prepara ${data.title} per TFA e concorsi sostegno: riassunto, mappa concettuale, flashcard e quiz a 5 livelli.`, openGraph: { title } };
+  const levels = course?.max_level === 6 ? "quiz a 5 livelli più il livello ESAME con i quesiti ufficiali" : "quiz a 5 livelli";
+  return { title, description: `Prepara ${data.title} per ${course?.title ?? "il TFA Sostegno"}: riassunto, mappa concettuale, flashcard e ${levels}.`, openGraph: { title } };
 }
 
 export default async function TopicPage({ params }: Props) {
   const { topic } = await params;
   const supabase = await createClient();
-  const { data: t } = await supabase.from("topics").select("id,title").eq("id", topic).maybeSingle();
+  const { data: t } = await supabase.from("topics").select("*").eq("id", topic).maybeSingle();
   if (!t) notFound();
+  const course = (await getCourses(supabase)).find((c) => c.id === courseOf(t));
   const { data: subs } = await supabase.from("subtopics").select("id,title,is_free").eq("topic_id", topic).order("position");
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
+      {course && <p className="text-sm text-slate-500">{course.title}</p>}
       <h1 className="text-2xl font-bold">{t.title as string}</h1>
       <ul className="mt-6 divide-y divide-slate-200 rounded-lg border border-slate-200">
         {(subs ?? []).map((s) => (

@@ -2,7 +2,7 @@
 export const site = {
   name: "Preparazione TFA Sostegno", // TODO_GIOVANNI: nome definitivo del sito
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  description: "Riassunti, mappe, flashcard, quiz a 5 livelli ed esami simulati per TFA e concorsi sostegno.",
+  description: "Riassunti, mappe, flashcard, quiz a livelli ed esami simulati per il TFA Sostegno e il concorso docenti della secondaria.",
   owner: {
     name: "TODO_GIOVANNI", // ragione sociale / nome e cognome del titolare
     vat: "TODO_GIOVANNI", // P.IVA

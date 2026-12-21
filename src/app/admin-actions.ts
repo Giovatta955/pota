@@ -38,7 +38,8 @@ const num = (min: number, max: number) => z.coerce.number().min(min).max(max);
 
 const topicSchema = z.object({ id: slug, title: z.string().trim().min(1).max(200), position: num(0, 9999), exam_weight: num(0, 100) });
 export async function saveTopic(formData: FormData) {
-  const t = topicSchema.parse(Object.fromEntries(formData));
+  // course_id solo alla creazione (campo facoltativo): senza, resta il corso attuale o il TFA
+  const t = topicSchema.extend({ course_id: slug.optional() }).parse(Object.fromEntries(formData));
   const db = await adminClient();
   const { error } = await db.from("topics").upsert(t);
   if (error) throw new Error(error.message);
