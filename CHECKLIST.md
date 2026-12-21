@@ -70,6 +70,8 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [ ] Attivazione Managed Payments e chiavi live su Stripe; rotazione delle chiavi esposte (Giovanni)
 - [ ] Revisione dei testi legali da parte di un consulente, poi `legalReviewed: true`
 - [ ] Pubblicazione con commit `[deploy]` dopo i punti sopra
+- [x] Visita automatica giornaliera del database (funzione pianificata Netlify `netlify/functions/keep-alive.mts`) per evitare la pausa di Supabase sul piano gratuito (2026-12-21)
+- [ ] Al lancio con clienti paganti: valutare Supabase Pro (backup giornalieri, niente pausa)
 
 ## Piattaforma multi-corso (2026-12-09)
 - [x] Home trasformata in pagina dei corsi (StudioKore): TFA Sostegno in /tfa-sostegno, Concorso docenti "in arrivo" in /concorso-docenti; elenco corsi in `src/lib/site.ts`
