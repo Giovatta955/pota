@@ -9,15 +9,15 @@ const METHOD = [
   { icon: IconBook, title: "Riassunti chiari", text: "Ogni argomento spiegato in modo semplice, con i punti da ricordare in evidenza." },
   { icon: IconMap, title: "Mappe concettuali", text: "Schemi a rami per vedere i collegamenti a colpo d'occhio." },
   { icon: IconCards, title: "Flashcard intelligenti", text: "Ripetizione spaziata: ripassi poco, ma al momento giusto." },
-  { icon: IconQuiz, title: "Quiz a 5 livelli", text: "Dalle definizioni ai casi più insidiosi, sempre con la spiegazione." },
+  { icon: IconQuiz, title: "Quiz a livelli", text: "Dalle definizioni ai casi più insidiosi, sempre con la spiegazione; per il concorso anche il livello ESAME con i quesiti ufficiali." },
   { icon: IconTarget, title: "Allenatore personale", text: "Trova i tuoi punti deboli e ti propone un ripasso mirato." },
   { icon: IconClock, title: "Esame simulato", text: "Domande a tempo come alla prova vera, con report finale." },
 ];
 
 const FAQ = [
-  ["Che corsi ci sono?", "Il corso TFA Sostegno è completo e disponibile. Il corso per il Concorso docenti è in preparazione: molti contenuti di normativa, pedagogia e psicologia del TFA servono già anche al concorso."],
-  ["Posso provare gratis?", "Sì. Crei l'account con email e password, senza carta, e studi subito un argomento completo del corso TFA."],
-  ["I contenuti sono ufficiali?", "No. Sono materiali originali, scritti con parole nostre e aggiornati alle norme più recenti. Il sito non è affiliato a MUR, INDIRE o università."],
+  ["Che corsi ci sono?", "Due corsi, entrambi disponibili: TFA Sostegno e Concorso docenti per la secondaria (prova scritta), con le prove ufficiali PNRR2 e PNRR3 per allenarti. Un piano vale per tutti e due."],
+  ["Posso provare gratis?", "Sì. Crei l'account con email e password, senza carta, e studi subito un argomento completo di ogni corso."],
+  ["I contenuti sono ufficiali?", "Sono materiali originali, scritti con parole nostre e aggiornati alle norme più recenti. Solo il livello ESAME del concorso docenti riporta i quesiti delle prove ufficiali pubblicate dal Ministero, con la fonte e una spiegazione nostra. Il sito non è affiliato a MUR, MIM, INDIRE o università."],
   ["Posso studiare dal telefono?", "Sì, il sito è pensato prima di tutto per lo smartphone."],
   ["Posso disdire quando voglio?", "Sì. L'abbonamento si disdice dall'area Account con due clic."],
 ] as const;
@@ -33,7 +33,7 @@ export default function Home() {
           <div>
             <p className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200">Formazione per chi insegna · aggiornato al 2026</p>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] sm:text-6xl">Preparati alla scuola, <span className="highlight">un quiz alla volta</span>.</h1>
-            <p className="mt-6 max-w-xl text-lg text-slate-700">Corsi online per il TFA sostegno e per il concorso docenti, con lo stesso metodo: riassunti, mappe, flashcard e quiz a cinque livelli, un percorso già pronto e un allenatore che ti dice dove sei debole.</p>
+            <p className="mt-6 max-w-xl text-lg text-slate-700">Corsi online per il TFA sostegno e per il concorso docenti, con lo stesso metodo: riassunti, mappe, flashcard e quiz a livelli, un percorso già pronto e un allenatore che ti dice dove sei debole.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="#corsi" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-white hover:bg-black">Scegli il tuo corso <IconArrow /></Link>
               <Link href="/login?modo=registrati" className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-2.5 font-semibold hover:bg-ink hover:text-white">Prova gratis</Link>
@@ -60,7 +60,7 @@ export default function Home() {
                 <p className={`mt-2 ${live ? "text-brand-100" : "text-slate-600"}`}>{c.tagline}</p>
                 {live ? (
                   <ul className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                    {[[fmt(site.stats.questions), "domande"], [fmt(site.stats.flashcards), "flashcard"], [String(site.stats.subtopics), "sottoargomenti"], [String(site.stats.levels), "livelli"]].map(([n, l]) => (
+                    {[[fmt(c.stats.questions), "domande"], [fmt(c.stats.flashcards), "flashcard"], [String(c.stats.subtopics), "argomenti"], [String(c.stats.levels), "livelli"]].map(([n, l]) => (
                       <li key={l} className="rounded-2xl bg-white/10 px-4 py-3"><span className="font-display block text-2xl font-extrabold">{n}</span>{l}</li>
                     ))}
                   </ul>

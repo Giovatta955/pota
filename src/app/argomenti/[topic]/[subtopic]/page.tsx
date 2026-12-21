@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
 import { canReadSubtopic } from "@/lib/access";
 import { mapNodeSchema } from "@/lib/content/schemas";
+import { getCourses, courseOf } from "@/lib/courses";
 import { MapTree } from "@/components/map-tree";
 import { Flashcards } from "@/components/flashcards";
 import { Quiz } from "@/components/quiz";
@@ -33,6 +34,9 @@ export default async function SubtopicPage({ params, searchParams }: Props) {
   const { data: st } = await supabase.from("subtopics").select("id,title,is_free,topic_id").eq("id", subtopic).eq("topic_id", topic).maybeSingle();
   if (!st) notFound();
 
+  const { data: tp } = await supabase.from("topics").select("*").eq("id", topic).maybeSingle();
+  const course = (await getCourses(supabase)).find((c) => c.id === courseOf(tp ?? {}));
+  const maxLevel = course?.max_level ?? 5;
   const session = await getSession();
   const allowed = canReadSubtopic({ isFree: !!st.is_free }, session?.viewer ?? null, new Date());
   const base = `/argomenti/${topic}/${subtopic}`;
@@ -48,7 +52,7 @@ export default async function SubtopicPage({ params, searchParams }: Props) {
         ))}
       </nav>
       <div className="mt-6">
-        {!allowed ? <Locked loggedIn={!!session} /> : <Section v={v} level={l} subtopic={subtopic} base={base} userId={session?.userId ?? null} />}
+        {!allowed ? <Locked loggedIn={!!session} /> : <Section v={v} level={l} subtopic={subtopic} base={base} userId={session?.userId ?? null} maxLevel={maxLevel} />}
       </div>
     </main>
   );
@@ -68,7 +72,7 @@ function Locked({ loggedIn }: { loggedIn: boolean }) {
   );
 }
 
-async function Section({ v, level, subtopic, base, userId }: { v: string; level?: string; subtopic: string; base: string; userId: string | null }) {
+async function Section({ v, level, subtopic, base, userId, maxLevel }: { v: string; level?: string; subtopic: string; base: string; userId: string | null; maxLevel: number }) {
   const supabase = await createClient();
   if (v === "mappa") {
     const { data } = await supabase.from("maps").select("tree").eq("subtopic_id", subtopic).maybeSingle();
@@ -117,7 +121,7 @@ async function Section({ v, level, subtopic, base, userId }: { v: string; level?
   }
   if (v === "quiz") {
     const lv = Number(level);
-    if (!(lv >= 1 && lv <= 5))
+    if (!(lv >= 1 && lv <= maxLevel))
       return (
         <div>
           <p className="mb-3 text-sm text-slate-600">Scegli la difficoltà: conviene partire dal livello 1 e salire.</p>
@@ -128,6 +132,12 @@ async function Section({ v, level, subtopic, base, userId }: { v: string; level?
                 <span><span className="block font-semibold group-hover:text-brand-700">Livello {i + 1} · {name}</span><span className="text-sm text-slate-500">{hint}</span></span>
               </Link>
             ))}
+            {maxLevel >= 6 && (
+              <Link href={`${base}?v=quiz&l=6`} className="group flex items-center gap-4 rounded-2xl border-2 border-ink bg-cream p-4 transition hover:shadow-md sm:col-span-2">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white" aria-hidden="true">L6</span>
+                <span><span className="block font-semibold group-hover:text-brand-700">Livello ESAME · la prova vera</span><span className="text-sm text-slate-600">Livello finale: i quesiti ufficiali delle prove PNRR2 e PNRR3 e domande nello stesso stile</span></span>
+              </Link>
+            )}
           </div>
         </div>
       );

@@ -23,6 +23,8 @@ describe("schemi contenuti", () => {
     expect(questionSchema.safeParse({ ...q, source_kind: "official_past_exam", reference: null }).success).toBe(false);
   });
   it("rifiuta livello fuori range", () => {
-    expect(questionSchema.safeParse({ ...q, level: 6 }).success).toBe(false);
+    expect(questionSchema.safeParse({ ...q, level: 6 }).success).toBe(true); // livello ESAME
+    expect(questionSchema.safeParse({ ...q, level: 7 }).success).toBe(false);
+    expect(questionSchema.safeParse({ ...q, level: 0 }).success).toBe(false);
   });
 });

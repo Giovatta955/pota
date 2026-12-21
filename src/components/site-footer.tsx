@@ -13,7 +13,7 @@ export function SiteFooter() {
       <nav aria-label="Pagine legali" className="flex flex-wrap gap-x-4 gap-y-2">
         {LINKS.map(([href, label]) => <Link key={href} href={href} className="underline">{label}</Link>)}
       </nav>
-      <p className="mt-4">{site.name} — non affiliato a MUR, INDIRE o università. Contenuti originali, non ufficiali.</p>
+      <p className="mt-4">{site.name} — non affiliato a MUR, MIM, INDIRE o università. Contenuti originali; i quesiti delle prove ufficiali sono indicati con la fonte.</p>
       <p className="mt-1">Gestito da {owner}. Vendite e pagamenti a cura di {site.seller} (venditore).</p>
     </footer>
   );

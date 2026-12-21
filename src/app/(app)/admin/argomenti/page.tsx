@@ -1,15 +1,18 @@
 import { createClient } from "@/lib/supabase/server";
 import { saveSubtopic, saveTopic } from "@/app/admin-actions";
+import { courseOf, getCourses } from "@/lib/courses";
 
 export const metadata = { title: "Admin · Argomenti", robots: { index: false } };
 const input = "rounded border border-slate-300 px-2 py-1 text-sm";
 
 export default async function AdminTopics() {
   const db = await createClient();
-  const [{ data: topics }, { data: subs }] = await Promise.all([
+  const [{ data: topics }, { data: subs }, courses] = await Promise.all([
     db.from("topics").select("*").order("position"),
     db.from("subtopics").select("*").order("position"),
+    getCourses(db),
   ]);
+  const courseTitle = new Map(courses.map((c) => [c.id, c.title]));
   return (
     <main className="mx-auto max-w-3xl space-y-8 px-4 py-6">
       <h1 className="text-2xl font-bold">Argomenti</h1>
@@ -24,6 +27,7 @@ export default async function AdminTopics() {
             <label className="text-xs">Peso<br /><input name="exam_weight" type="number" step="0.1" defaultValue={Number(t.exam_weight)} className={`${input} w-16`} /></label>
             <button className="rounded-lg bg-brand-600 px-3 py-1 text-sm font-semibold text-white">Salva</button>
             <code className="text-xs text-slate-500">{t.id as string}</code>
+            <span className="text-xs text-slate-500">{courseTitle.get(courseOf(t)) ?? courseOf(t)}</span>
           </form>
           <ul className="space-y-2 border-t border-slate-100 pt-3">
             {(subs ?? []).filter((s) => s.topic_id === t.id).map((s) => (
@@ -58,6 +62,11 @@ export default async function AdminTopics() {
           <input name="title" placeholder="Titolo" required className={`${input} w-56`} />
           <input name="position" type="number" defaultValue={0} className={`${input} w-16`} aria-label="Posizione" />
           <input name="exam_weight" type="number" step="0.1" defaultValue={1} className={`${input} w-16`} aria-label="Peso" />
+          {courses.length > 1 && (
+            <select name="course_id" aria-label="Corso" className={input}>
+              {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+            </select>
+          )}
           <button className="rounded-lg bg-brand-600 px-3 py-1 font-semibold text-white">Crea</button>
         </form>
       </section>

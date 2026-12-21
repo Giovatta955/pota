@@ -2,6 +2,7 @@ import Link from "next/link";
 import { config } from "@/lib/config";
 import { site } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
+import { getTopics } from "@/lib/courses";
 import { HeroMap } from "@/components/hero-map";
 import { IconArrow, IconBook, IconCards, IconCheck, IconClock, IconMap, IconQuiz, IconTarget } from "@/components/icons";
 
@@ -52,9 +53,10 @@ const btnSecondary = "inline-flex items-center gap-2 rounded-full border-2 borde
 
 export default async function TfaSostegno() {
   const db = createPublicClient();
-  const [{ data: topics }, { data: subs }] = db
-    ? await Promise.all([db.from("topics").select("id,title").order("position"), db.from("subtopics").select("topic_id,is_free")])
-    : [{ data: [] }, { data: [] }];
+  const [allTopics, { data: subs }] = db
+    ? await Promise.all([getTopics(db), db.from("subtopics").select("topic_id,is_free")])
+    : [[], { data: [] }];
+  const topics = allTopics.filter((t) => t.course_id === "tfa-sostegno");
   const countOf = new Map<string, { n: number; free: boolean }>();
   for (const s of subs ?? []) {
     const k = s.topic_id as string; const c = countOf.get(k) ?? { n: 0, free: false };

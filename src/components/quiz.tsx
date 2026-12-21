@@ -39,7 +39,7 @@ export function Quiz({ questions, mode = "quiz" }: { questions: QuizQuestion[]; 
 
   return (
     <div>
-      <div className="mb-2 flex justify-between text-xs text-slate-500"><span>Domanda {i + 1} / {questions.length}</span><span>Livello {q.level}</span></div>
+      <div className="mb-2 flex justify-between text-xs text-slate-500"><span>Domanda {i + 1} / {questions.length}</span><span>{q.level === 6 ? "Livello ESAME" : `Livello ${q.level}`}</span></div>
       <h2 className="text-lg font-semibold">{q.stem}</h2>
       <ul className="mt-4 space-y-2">
         {q.options.map((o) => {

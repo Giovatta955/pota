@@ -20,7 +20,8 @@
     "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
     "assemble": "tsx --env-file-if-exists=.env.local scripts/assemble.ts",
     "export-sql": "tsx scripts/export-sql.ts",
-    "extend": "tsx scripts/extend.ts"
+    "extend": "tsx scripts/extend.ts",
+    "concorso": "tsx --env-file-if-exists=.env.local scripts/concorso.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.4.0",

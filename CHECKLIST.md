@@ -25,6 +25,9 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [ ] Da fare: aggiungere SNV/PNRR al pacchetto legislazione (ora in "Pedagogia dell'inclusione"); controllare i doppioni tra "Gestione classe/ADHD-DSA" e "Neuropsichiatria"
 - [ ] Revisione a campione L4/L5 da parte di Giovanni (segnalazioni da /admin)
 
+- [x] Secondo corso "Concorso docenti secondaria" (banca dati v3.0: 63 argomenti in 10 moduli, 5.770 quiz L1-L6, 1.891 flashcard, 13 prove ufficiali PNRR2/PNRR3 e 13 simulazioni): migrazione `0005_corsi.sql`, script `npm run concorso`, livello ESAME, esame come il bando con correzione degli errori (2026-12-21)
+- [ ] Eseguire `0005_corsi.sql` e caricare i dati del concorso su Supabase, poi pubblicare con `[deploy]`
+
 ## Fase 3 — Logica core (con test)
 - [x] SM-2 · debolezza/livelli · composizione esame · controllo accessi paywall — `src/lib/{srs,trainer,exam,access}` (2026-11-04)
 

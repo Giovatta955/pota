@@ -13,5 +13,7 @@ export const config = {
     minQuestions: 30,
     maxQuestions: 50,
     levelMix: [0.2, 0.3, 0.3, 0.15, 0.05], // L1..L5
+    // Concorso docenti: simulazione col taglio del bando, sbilanciata sui livelli alti (L1..L6)
+    concorsoLevelMix: [0, 0, 0.1, 0.2, 0.3, 0.4],
   },
 } as const;

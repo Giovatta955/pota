@@ -2,18 +2,26 @@ import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { composeTrainerSession, type TopicStat } from "@/lib/trainer/stats";
 import { Quiz } from "@/components/quiz";
+import { getTopics, selectAll } from "@/lib/courses";
 
 export const metadata = { title: "Sessione allenatore" };
 const SIZE = 10;
 
-export default async function TrainerSession({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
-  const { topic } = await searchParams;
+type PoolRow = { id: string; topic_id: string; level: number };
+
+export default async function TrainerSession({ searchParams }: { searchParams: Promise<{ topic?: string; corso?: string }> }) {
+  const { topic, corso } = await searchParams;
   const s = await requireSession();
   const supabase = await createClient();
-  let poolQ = supabase.from("questions").select("id,topic_id,level").eq("status", "published").eq("active", true);
-  if (topic) poolQ = poolQ.eq("topic_id", topic);
-  const [{ data: pool }, { data: stats }, { data: att }] = await Promise.all([
-    poolQ,
+  // un argomento, oppure tutti gli argomenti di un corso, oppure tutto
+  const topicIds = topic ? [topic] : corso ? (await getTopics(supabase)).filter((t) => t.course_id === corso).map((t) => t.id) : null;
+  const pool = await selectAll<PoolRow>((from, to) => {
+    let q = supabase.from("questions").select("id,topic_id,level").eq("status", "published").eq("active", true);
+    if (topicIds) q = q.in("topic_id", topicIds);
+    return q.order("id").range(from, to) as unknown as PromiseLike<{ data: PoolRow[] | null; error: unknown }>;
+  });
+  const inScope = (id: string) => !topicIds || topicIds.includes(id);
+  const [{ data: stats }, { data: att }] = await Promise.all([
     supabase.from("topic_stats").select("topic_id,accuracy_ema,current_level,n_answers").eq("user_id", s.userId),
     supabase.from("attempts").select("question_id,is_correct,created_at").eq("user_id", s.userId).order("created_at", { ascending: false }).limit(2000),
   ]);
@@ -23,10 +31,10 @@ export default async function TrainerSession({ searchParams }: { searchParams: P
   for (const a of att ?? []) if (!last.has(a.question_id as string)) last.set(a.question_id as string, a.is_correct as boolean);
   const wrongIds = new Set([...last].filter(([, ok]) => !ok).map(([id]) => id));
 
-  const st: TopicStat[] = (stats ?? []).filter((x) => !topic || x.topic_id === topic).map((x) => ({ topicId: x.topic_id as string, accuracyEma: Number(x.accuracy_ema), currentLevel: x.current_level as number, nAnswers: x.n_answers as number }));
+  const st: TopicStat[] = (stats ?? []).filter((x) => inScope(x.topic_id as string)).map((x) => ({ topicId: x.topic_id as string, accuracyEma: Number(x.accuracy_ema), currentLevel: x.current_level as number, nAnswers: x.n_answers as number }));
   const ids = composeTrainerSession({
     size: SIZE, stats: st,
-    pool: (pool ?? []).map((q) => ({ id: q.id as string, topicId: q.topic_id as string, level: q.level as number })),
+    pool: pool.map((q) => ({ id: q.id, topicId: q.topic_id, level: q.level })),
     seenIds, wrongIds, rng: Math.random,
   });
   const { data: qs } = ids.length ? await supabase.from("questions").select("id,level,stem,options").in("id", ids) : { data: [] };
