@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { requireSession } from "@/lib/auth";
 import { canUsePaidFeatures } from "@/lib/access";
+import { getCourses, getTopics, groupByCourse } from "@/lib/courses";
 
 export const metadata = { title: "Dashboard" };
 
@@ -9,13 +10,15 @@ export default async function Dashboard() {
   const session = await requireSession();
   const supabase = await createClient();
   const today = new Date().toISOString().slice(0, 10);
-  const [{ data: topics }, { count: due }, { data: stats }] = await Promise.all([
-    supabase.from("topics").select("id,title").order("position"),
+  const [topics, courses, { count: due }, { data: stats }] = await Promise.all([
+    getTopics(supabase),
+    getCourses(supabase),
     supabase.from("flashcard_progress").select("flashcard_id", { count: "exact", head: true }).eq("user_id", session.userId).lte("due_date", today),
     supabase.from("topic_stats").select("topic_id,accuracy_ema,n_answers").eq("user_id", session.userId).gt("n_answers", 0).order("accuracy_ema").limit(3),
   ]);
   const paid = canUsePaidFeatures(session.viewer, new Date());
-  const titleOf = new Map((topics ?? []).map((t) => [t.id as string, t.title as string]));
+  const titleOf = new Map(topics.map((t) => [t.id, t.title]));
+  const groups = groupByCourse(courses, topics);
 
   return (
     <main className="mx-auto max-w-3xl space-y-8 px-4 py-6">
@@ -37,15 +40,17 @@ export default async function Dashboard() {
           </ul>
         </section>
       )}
-      <section>
-        <h2 className="font-semibold">Argomenti</h2>
-        <ul className="mt-2 divide-y divide-slate-200 rounded-lg border border-slate-200">
-          {(topics ?? []).map((t) => (
-            <li key={t.id as string}><Link href={`/argomenti/${t.id}`} className="block px-4 py-3">{t.title as string}</Link></li>
-          ))}
-          {!(topics ?? []).length && <li className="px-4 py-3 text-sm text-slate-500">Nessun argomento ancora importato.</li>}
-        </ul>
-      </section>
+      {groups.map(({ course, items }) => (
+        <section key={course.id}>
+          <h2 className="font-semibold">{groups.length > 1 ? course.title : "Argomenti"}</h2>
+          <ul className="mt-2 divide-y divide-slate-200 rounded-lg border border-slate-200">
+            {items.map((t) => (
+              <li key={t.id}><Link href={`/argomenti/${t.id}`} className="block px-4 py-3">{t.title}</Link></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {!groups.length && <p className="text-sm text-slate-500">Nessun argomento ancora importato.</p>}
       <form action="/auth/signout" method="post"><button className="text-sm text-slate-500 underline">Esci</button></form>
     </main>
   );

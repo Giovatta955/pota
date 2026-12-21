@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-export const LEVELS = [1, 2, 3, 4, 5] as const;
+export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
+/** Nomi dei livelli; il 6 (ESAME) esiste solo nei corsi con quesiti delle prove ufficiali. */
+export const LEVEL_NAMES = ["Facile", "Medio", "Difficile", "Molto difficile", "Impossibile", "ESAME"] as const;
 export const OPTION_KEYS = ["A", "B", "C", "D"] as const;
 
 export const optionSchema = z.object({
@@ -13,8 +15,8 @@ export const questionSchema = z
     id: z.string().min(1),
     topic_id: z.string().min(1),
     subtopic_id: z.string().min(1),
-    level: z.number().int().min(1).max(5),
-    stem: z.string().trim().min(10).max(1200),
+    level: z.number().int().min(1).max(6),
+    stem: z.string().trim().min(5).max(1200),
     options: z.array(optionSchema).length(4),
     correct: z.enum(OPTION_KEYS),
     explanation: z.string().trim().min(20).max(2000),

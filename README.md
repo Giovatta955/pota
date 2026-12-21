@@ -42,3 +42,13 @@ Per cambiare provider: implementa `PaymentProvider` (`src/lib/payments/types.ts`
   - **Diritti:** dai a NotebookLM i riassunti originali generati dalla pipeline (`content/generated/`), **non** i materiali INDIRE o altri protetti da copyright: l'audio li riprodurrebbe. Verifica anche i termini d'uso di NotebookLM per l'uso commerciale. TODO_GIOVANNI. Solo gli utenti con `is_admin = true` possono scrivere: tutti gli altri sono bloccati dalla RLS.
 - Account → "Scarica i miei dati" (JSON) e "Elimina account" (blocca se c'è un abbonamento mensile attivo).
 - Email di benvenuto: l'email del magic link (Supabase → Auth → Email templates) fa da benvenuto, gratis. Un'email dedicata richiede un servizio (es. Resend, piano gratuito) — da decidere.
+
+## Corso "Concorso docenti secondaria"
+Il sito ospita più corsi (tabella `courses`): `tfa-sostegno` (tutti gli argomenti esistenti) e `concorso-docenti`. Il concorso ha il livello 6 **ESAME** (quesiti ufficiali PNRR2 e PNRR3 più domande originali nello stesso stile), le 13 prove ufficiali complete e 13 simulazioni pronte (tabella `official_tests`), e la simulazione casuale con la ripartizione del bando (10/15/15/5/5, 50 quesiti in 100 minuti, soglia 70/100) basata su `questions.exam_area`.
+
+Caricamento, nell'ordine:
+1. Supabase → SQL Editor: esegui `supabase/migrations/0005_corsi.sql` (idempotente). Il sito funziona anche prima, ma mostra solo il TFA.
+2. Dati: `npm run concorso -- <cartella banca dati>` controlla i dati (la cartella contiene `argomenti/*.json` ed `esame.json`). Poi una delle due:
+   - `--import`: carica direttamente (servono `NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`);
+   - `--sql=<cartella>`: scrive `parte_01.sql`, `parte_02.sql`, … da eseguire in ordine nel SQL Editor.
+   Rieseguire è sicuro (upsert per id). Gli id hanno il prefisso `cd-` (es. `cd-m01-t01`, `cd-M01-T01-Q81`), quindi non toccano il TFA. Gratuito di default il primo argomento (M01-T01); cambia con `--free=M02-T01`.

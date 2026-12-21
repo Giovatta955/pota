@@ -4,7 +4,8 @@ import { SummaryView } from "@/components/summary-view";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
 import { canReadSubtopic } from "@/lib/access";
-import { mapNodeSchema } from "@/lib/content/schemas";
+import { LEVEL_NAMES, mapNodeSchema } from "@/lib/content/schemas";
+import { getCourses, courseOf } from "@/lib/courses";
 import { MapTree } from "@/components/map-tree";
 import { Flashcards } from "@/components/flashcards";
 import { Quiz } from "@/components/quiz";
@@ -29,6 +30,9 @@ export default async function SubtopicPage({ params, searchParams }: Props) {
   const { data: st } = await supabase.from("subtopics").select("id,title,is_free,topic_id").eq("id", subtopic).eq("topic_id", topic).maybeSingle();
   if (!st) notFound();
 
+  const { data: tp } = await supabase.from("topics").select("*").eq("id", topic).maybeSingle();
+  const course = (await getCourses(supabase)).find((c) => c.id === courseOf(tp ?? {}));
+  const maxLevel = course?.max_level ?? 5;
   const session = await getSession();
   const allowed = canReadSubtopic({ isFree: !!st.is_free }, session?.viewer ?? null, new Date());
   const base = `/argomenti/${topic}/${subtopic}`;
@@ -44,7 +48,7 @@ export default async function SubtopicPage({ params, searchParams }: Props) {
         ))}
       </nav>
       <div className="mt-6">
-        {!allowed ? <Locked loggedIn={!!session} /> : <Section v={v} level={l} subtopic={subtopic} base={base} userId={session?.userId ?? null} />}
+        {!allowed ? <Locked loggedIn={!!session} /> : <Section v={v} level={l} subtopic={subtopic} base={base} userId={session?.userId ?? null} maxLevel={maxLevel} />}
       </div>
     </main>
   );
@@ -62,7 +66,7 @@ function Locked({ loggedIn }: { loggedIn: boolean }) {
   );
 }
 
-async function Section({ v, level, subtopic, base, userId }: { v: string; level?: string; subtopic: string; base: string; userId: string | null }) {
+async function Section({ v, level, subtopic, base, userId, maxLevel }: { v: string; level?: string; subtopic: string; base: string; userId: string | null; maxLevel: number }) {
   const supabase = await createClient();
   if (v === "mappa") {
     const { data } = await supabase.from("maps").select("tree").eq("subtopic_id", subtopic).maybeSingle();
@@ -111,14 +115,21 @@ async function Section({ v, level, subtopic, base, userId }: { v: string; level?
   }
   if (v === "quiz") {
     const lv = Number(level);
-    if (!(lv >= 1 && lv <= 5))
+    if (!(lv >= 1 && lv <= maxLevel))
       return (
         <div>
           <p className="mb-3 text-sm text-slate-600">Scegli la difficoltà:</p>
           <div className="grid grid-cols-1 gap-2">
-            {["Facile", "Medio", "Difficile", "Molto difficile", "Impossibile"].map((name, i) => (
-              <Link key={name} href={`${base}?v=quiz&l=${i + 1}`} className="rounded-lg border border-slate-300 px-4 py-3">L{i + 1} · {name}</Link>
-            ))}
+            {LEVEL_NAMES.slice(0, maxLevel).map((name, i) =>
+              i === 5 ? (
+                <Link key={name} href={`${base}?v=quiz&l=6`} className="rounded-lg border-2 border-indigo-600 bg-indigo-50 px-4 py-3">
+                  <span className="font-semibold">L6 · ESAME</span>
+                  <span className="block text-xs text-slate-600">Livello finale: i quesiti ufficiali delle prove PNRR2 e PNRR3 e domande nello stesso stile</span>
+                </Link>
+              ) : (
+                <Link key={name} href={`${base}?v=quiz&l=${i + 1}`} className="rounded-lg border border-slate-300 px-4 py-3">L{i + 1} · {name}</Link>
+              ),
+            )}
           </div>
         </div>
       );

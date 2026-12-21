@@ -32,7 +32,7 @@ export function composeExam(args: {
     const mine = shuffle(pool.filter((q) => q.topicId === t.topicId), rng);
     const pickedHere: PoolQuestion[] = [];
     // prima il livello esatto
-    for (let lv = 1; lv <= 5; lv++) {
+    for (let lv = 1; lv <= mix.length; lv++) {
       for (const q of mine.filter((q) => q.level === lv && !taken.has(q.id)).slice(0, perLevel[lv - 1]!)) {
         taken.add(q.id);
         pickedHere.push(q);

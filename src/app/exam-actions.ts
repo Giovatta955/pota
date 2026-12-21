@@ -6,28 +6,85 @@ import { getSession } from "@/lib/auth";
 import { canUsePaidFeatures } from "@/lib/access";
 import { config } from "@/lib/config";
 import { composeExam, gradeExam } from "@/lib/exam/compose";
+import { CONCORSO_AREAS } from "@/lib/content/concorso";
+import { DEFAULT_COURSE_ID, getCourses, getTopics, selectAll } from "@/lib/courses";
 
 const SECONDS_PER_QUESTION = 90;
 
-export async function startExam(formData: FormData) {
-  const count = z.coerce.number().int().min(config.exam.minQuestions).max(config.exam.maxQuestions).parse(formData.get("count"));
+async function paidSession() {
   const s = await getSession();
   if (!s) redirect("/login");
   if (!canUsePaidFeatures(s.viewer, new Date())) redirect("/account");
+  return s;
+}
+
+type PoolRow = { id: string; topic_id: string; level: number; exam_area: string | null };
+
+export async function startExam(formData: FormData) {
+  const courseId = z.string().min(1).catch(DEFAULT_COURSE_ID).parse(formData.get("course"));
+  const s = await paidSession();
   const supabase = await createClient();
-  const [{ data: topics }, { data: qs }] = await Promise.all([
-    supabase.from("topics").select("id,exam_weight"),
-    supabase.from("questions").select("id,topic_id,level").eq("status", "published").eq("active", true),
-  ]);
-  const { ids } = composeExam({
-    count,
-    topics: (topics ?? []).map((t) => ({ topicId: t.id as string, weight: Number(t.exam_weight) })),
-    pool: (qs ?? []).map((q) => ({ id: q.id as string, topicId: q.topic_id as string, level: q.level as number })),
-    levelMix: config.exam.levelMix,
-    rng: Math.random,
-  });
+  const [courses, allTopics] = await Promise.all([getCourses(supabase), getTopics(supabase)]);
+  const course = courses.find((c) => c.id === courseId) ?? courses[0]!;
+  const topics = allTopics.filter((t) => t.course_id === course.id);
+  const topicIds = topics.map((t) => t.id);
+  if (!topicIds.length) redirect("/esame?errore=vuoto");
+
+  const { data: weights } = await supabase.from("topics").select("id,exam_weight").in("id", topicIds);
+  const isConcorso = course.max_level >= 6;
+  // exam_area esiste solo dopo la migrazione 0005: per il TFA non serve
+  const cols = isConcorso ? "id,topic_id,level,exam_area" : "id,topic_id,level";
+  const pool = await selectAll<PoolRow>((from, to) =>
+    supabase.from("questions").select(cols).eq("status", "published").eq("active", true).in("topic_id", topicIds).order("id").range(from, to) as unknown as PromiseLike<{ data: PoolRow[] | null; error: unknown }>,
+  );
+
+  let ids: string[];
+  let count: number;
+  if (isConcorso) {
+    // come il bando: 10 pedagogico, 15 psicopedagogico, 15 metodologico-didattico, 5 inglese, 5 digitale
+    count = course.exam_questions;
+    ({ ids } = composeExam({
+      count,
+      minCount: count,
+      maxCount: count,
+      topics: Object.entries(CONCORSO_AREAS).map(([area, n]) => ({ topicId: area, weight: n })),
+      pool: pool.filter((q) => q.exam_area).map((q) => ({ id: q.id, topicId: q.exam_area!, level: q.level })),
+      levelMix: config.exam.concorsoLevelMix,
+      rng: Math.random,
+    }));
+  } else {
+    count = z.coerce.number().int().min(config.exam.minQuestions).max(config.exam.maxQuestions).catch(config.exam.minQuestions).parse(formData.get("count"));
+    ({ ids } = composeExam({
+      count,
+      topics: (weights ?? []).map((t) => ({ topicId: t.id as string, weight: Number(t.exam_weight) })),
+      pool: pool.map((q) => ({ id: q.id, topicId: q.topic_id, level: q.level })),
+      levelMix: config.exam.levelMix,
+      rng: Math.random,
+    }));
+  }
   if (!ids.length) redirect("/esame?errore=vuoto");
-  const { data: exam } = await supabase.from("exams").insert({ user_id: s.userId, question_ids: ids, duration_s: ids.length * SECONDS_PER_QUESTION }).select("id").single();
+  const duration = isConcorso ? course.exam_minutes * 60 : ids.length * SECONDS_PER_QUESTION;
+  const title = isConcorso ? `${course.title}: simulazione casuale` : null;
+  const row: Record<string, unknown> = isConcorso ? { user_id: s.userId, question_ids: ids, duration_s: duration, title, course_id: course.id } : { user_id: s.userId, question_ids: ids, duration_s: duration };
+  const { data: exam } = await supabase.from("exams").insert(row).select("id").single();
+  redirect(`/esame/${exam!.id}`);
+}
+
+/** Prova ufficiale o simulazione già pronta: stesse domande nello stesso ordine, tempo del corso. */
+export async function startOfficialTest(formData: FormData) {
+  const testId = z.string().min(1).parse(formData.get("test"));
+  const s = await paidSession();
+  const supabase = await createClient();
+  const { data: test } = await supabase.from("official_tests").select("id,course_id,title,question_ids").eq("id", testId).maybeSingle();
+  if (!test) redirect("/esame?errore=vuoto");
+  const course = (await getCourses(supabase)).find((c) => c.id === test.course_id);
+  const ids = test.question_ids as string[];
+  const duration = course ? Math.round((course.exam_minutes * 60 * ids.length) / course.exam_questions) : ids.length * SECONDS_PER_QUESTION;
+  const { data: exam } = await supabase
+    .from("exams")
+    .insert({ user_id: s.userId, question_ids: ids, duration_s: duration, title: test.title, course_id: test.course_id })
+    .select("id")
+    .single();
   redirect(`/esame/${exam!.id}`);
 }
 
