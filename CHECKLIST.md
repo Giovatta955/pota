@@ -72,6 +72,10 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [ ] Pubblicazione con commit `[deploy]` dopo i punti sopra
 - [x] Visita automatica giornaliera del database (funzione pianificata Netlify `netlify/functions/keep-alive.mts`) per evitare la pausa di Supabase sul piano gratuito (2026-12-21)
 - [ ] Al lancio con clienti paganti: valutare Supabase Pro (backup giornalieri, niente pausa)
+- [x] Sito spostato su Cloudflare Workers (gratis, senza badge): https://pota.studiokore.workers.dev, pubblicazione automatica da GitHub, visita giornaliera del database (2026-12-23)
+- [ ] Cloudflare: segreti SUPABASE_SERVICE_ROLE_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_MONTHLY, STRIPE_PRICE_PASS, PAYMENT_PROVIDER (Giovanni, dal pannello Netlify)
+- [ ] Supabase Auth: aggiungere il nuovo indirizzo a Site URL e Redirect URLs; Stripe: nuovo indirizzo del webhook
+- [ ] Dominio su Cloudflare, poi spegnere Netlify
 
 ## Piattaforma multi-corso (2026-12-09)
 - [x] Home trasformata in pagina dei corsi (StudioKore): TFA Sostegno in /tfa-sostegno, Concorso docenti "in arrivo" in /concorso-docenti; elenco corsi in `src/lib/site.ts`
