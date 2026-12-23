@@ -26,7 +26,7 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [ ] Revisione a campione L4/L5 da parte di Giovanni (segnalazioni da /admin)
 
 - [x] Secondo corso "Concorso docenti secondaria" (banca dati v3.0: 63 argomenti in 10 moduli, 5.770 quiz L1-L6, 1.891 flashcard, 13 prove ufficiali PNRR2/PNRR3 e 13 simulazioni): migrazione `0005_corsi.sql`, script `npm run concorso`, livello ESAME, esame come il bando con correzione degli errori (2026-12-21)
-- [ ] Eseguire `0005_corsi.sql` e caricare i dati del concorso su Supabase, poi pubblicare con `[deploy]`
+- [x] Eseguita `0005_corsi.sql`, dati del concorso caricati su Supabase e corso pubblicato (2026-12-21)
 
 ## Fase 3 — Logica core (con test)
 - [x] SM-2 · debolezza/livelli · composizione esame · controllo accessi paywall — `src/lib/{srs,trainer,exam,access}` (2026-11-04)
@@ -77,7 +77,7 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [x] Home trasformata in pagina dei corsi (StudioKore): TFA Sostegno in /tfa-sostegno, Concorso docenti "in arrivo" in /concorso-docenti; elenco corsi in `src/lib/site.ts`
 - [x] Accesso con email e password (registrazione, recupero password); pulsanti Google e Facebook nascosti finché i provider non sono attivi in Supabase (compaiono da soli)
 - [ ] Nome definitivo della piattaforma e contenuti del corso Concorso docenti (Giovanni)
-- [ ] Prezzi: decidere se l'abbonamento vale per tutti i corsi o per singolo corso
+- [x] Prezzi: abbonamento unico per tutti i corsi (2026-12-21)
 
 ## Fase 7 — Deploy
 - [x] Preparazione deploy: `DEPLOY.md`, `npm run preflight`, header di sicurezza, CI GitHub (2026-11-04)
