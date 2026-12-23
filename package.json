@@ -21,15 +21,19 @@
     "assemble": "tsx --env-file-if-exists=.env.local scripts/assemble.ts",
     "export-sql": "tsx scripts/export-sql.ts",
     "extend": "tsx scripts/extend.ts",
-    "concorso": "tsx --env-file-if-exists=.env.local scripts/concorso.ts"
+    "concorso": "tsx --env-file-if-exists=.env.local scripts/concorso.ts",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && wrangler dev",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.4.0",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
-    "next": "^16.4.5",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
@@ -45,12 +49,13 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.5",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.32",
     "tailwindcss": "^4.3.4",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wrangler": "^4.177.0"
   },
   "engines": {
     "node": ">=22"

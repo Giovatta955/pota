@@ -38,6 +38,8 @@
   ],
   "exclude": [
     "node_modules",
-    "legacy-esercizio"
+    "legacy-esercizio",
+    ".open-next",
+    "cloudflare"
   ]
 }
