@@ -59,3 +59,6 @@
 h1, h2, .font-display { font-family: var(--font-display); font-optical-sizing: auto; }
 
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Audiolibro: frase letta ad alta voce (components/read-aloud.tsx) */
+.read-aloud .reading{background:#fff1b3;border-radius:6px;box-shadow:0 0 0 4px #fff1b3}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SummaryView } from "@/components/summary-view";
+import { ReadAloud } from "@/components/read-aloud";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth";
 import { canReadSubtopic } from "@/lib/access";
@@ -149,13 +150,15 @@ async function Section({ v, level, subtopic, base, userId, maxLevel }: { v: stri
   if (!data) return <Empty />;
   const points = (data.key_points as string[]) ?? [];
   return (
-    <article className="space-y-6">
-      <SummaryView markdown={data.markdown as string} />
-      {points.length > 0 && (
-        <aside className="rounded-lg bg-brand-50 p-4"><h2 className="font-semibold">Punti chiave</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{points.map((p, i) => <li key={i}>{p}</li>)}</ul></aside>
-      )}
-    </article>
+    <ReadAloud label="Ascolta il riassunto">
+      <article className="space-y-6">
+        <SummaryView markdown={data.markdown as string} />
+        {points.length > 0 && (
+          <aside className="rounded-lg bg-brand-50 p-4"><h2 className="font-semibold">Punti chiave</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{points.map((p, i) => <li key={i}>{p}</li>)}</ul></aside>
+        )}
+      </article>
+    </ReadAloud>
   );
 }
 
