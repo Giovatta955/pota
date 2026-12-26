@@ -46,10 +46,27 @@ npm run import -- <argomento>
 - [ ] Da telefono: layout, velocità (Lighthouse ≥ 90).
 
 ## 7. Go-live
-1. Compila tutti i `TODO_GIOVANNI` (`npm run preflight -- --live` te li elenca), valida i testi legali, conferma prezzi e `passValidUntil`.
+1. Compila i `TODO_GIOVANNI` rimasti in `src/lib/site.ts` (nome e email del gestore; `npm run preflight -- --live` li elenca). Dopo la revisione dei testi legali imposta `legalReviewed: true`. Se c'è una data del concorso, mettila in `config.prices.passValidUntil`.
+1b. Dominio proprio: in Netlify → Domain management aggiungi il dominio e imposta i DNS indicati; cambia `NEXT_PUBLIC_SITE_URL` in `netlify.toml`; in Supabase → Authentication → URL Configuration aggiorna Site URL e Redirect URL; in Stripe crea il webhook sul nuovo indirizzo (`https://<dominio>/api/webhooks/stripe`) e aggiorna `STRIPE_WEBHOOK_SECRET` su Netlify.
 2. Stripe in **live**: chiave `sk_live_…` → `npm run stripe:setup` con quella chiave; nuovo webhook live + nuovo `STRIPE_WEBHOOK_SECRET`; aggiorna le env su Netlify e ripubblica (Trigger deploy).
 3. `npm run preflight -- --live` deve dire "Nessun blocco".
 4. Un acquisto reale di prova (poi rimborsalo).
+
+## Accesso con Google e Facebook
+Email e password sono già attivi. I pulsanti Google e Facebook compaiono da soli (entro 5 minuti, senza ripubblicare il sito) appena il provider è attivo in Supabase; finché non lo è restano nascosti. In entrambi i casi l'indirizzo di ritorno da indicare è `https://kyjcoscljfrqeiittagh.supabase.co/auth/v1/callback`.
+
+**Google** (gratis)
+1. console.cloud.google.com → nuovo progetto → "API e servizi" → "Schermata consenso OAuth": tipo Esterno, nome del sito, email di assistenza, dominio `studiokore.netlify.app`, link a privacy e termini. Ambiti: email, profile, openid. Pubblica l'app ("In produzione").
+2. "Credenziali" → "Crea credenziali" → "ID client OAuth" → tipo "Applicazione web". Origini JavaScript: `https://studiokore.netlify.app`. URI di reindirizzamento: l'indirizzo Supabase sopra.
+3. Supabase → Authentication → Sign In / Providers → Google: attiva e incolla Client ID e Client Secret.
+
+**Facebook** (gratis)
+1. developers.facebook.com → "Le mie app" → "Crea app" → caso d'uso "Autentica e richiedi dati agli utenti con Facebook Login".
+2. Impostazioni del prodotto Facebook Login → "URI di reindirizzamento OAuth validi": l'indirizzo Supabase sopra. Autorizzazioni: `email` e `public_profile`.
+3. Impostazioni app → Di base: URL privacy (`/privacy`), URL termini (`/termini`), URL per la cancellazione dei dati (`/privacy`), categoria, icona. Poi passa l'app in modalità "Live" (serve la verifica come sviluppatore).
+4. Supabase → Authentication → Sign In / Providers → Facebook: attiva e incolla App ID e App Secret (Impostazioni app → Di base).
+
+**Email** — Con il servizio email predefinito di Supabase partono al massimo 2 email l'ora (conferme di registrazione e recupero password) e i testi restano in inglese. Per il lancio serve un SMTP (es. Resend, Brevo): poi si possono tradurre i modelli in Authentication → Emails.
 
 ## Restare nel piano gratuito
 - `/admin/spazio` mostra database e file rispetto ai limiti free (500 MB / 1 GB); diventa rosso oltre l'80%.

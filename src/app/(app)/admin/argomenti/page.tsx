@@ -25,7 +25,7 @@ export default async function AdminTopics() {
             <label className="text-xs">Titolo<br /><input name="title" defaultValue={t.title as string} className={`${input} w-56`} /></label>
             <label className="text-xs">Pos.<br /><input name="position" type="number" defaultValue={t.position as number} className={`${input} w-16`} /></label>
             <label className="text-xs">Peso<br /><input name="exam_weight" type="number" step="0.1" defaultValue={Number(t.exam_weight)} className={`${input} w-16`} /></label>
-            <button className="rounded-lg bg-indigo-600 px-3 py-1 text-sm font-semibold text-white">Salva</button>
+            <button className="rounded-lg bg-brand-600 px-3 py-1 text-sm font-semibold text-white">Salva</button>
             <code className="text-xs text-slate-500">{t.id as string}</code>
             <span className="text-xs text-slate-500">{courseTitle.get(courseOf(t)) ?? courseOf(t)}</span>
           </form>
@@ -67,7 +67,7 @@ export default async function AdminTopics() {
               {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
             </select>
           )}
-          <button className="rounded-lg bg-indigo-600 px-3 py-1 font-semibold text-white">Crea</button>
+          <button className="rounded-lg bg-brand-600 px-3 py-1 font-semibold text-white">Crea</button>
         </form>
       </section>
     </main>

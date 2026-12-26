@@ -10,7 +10,7 @@ export default function Cookie() {
         <li>Podcast e video: i lettori di terzi (YouTube in modalità privacy avanzata, Vimeo, Spotify) si caricano <b>solo dopo che premi &quot;Riproduci&quot;</b> e possono impostare cookie propri. Prima non viene contattato alcun servizio esterno.</li>
         <li>Pagamenti: durante il checkout, Stripe può impostare propri cookie tecnici sul suo dominio.</li>
       </ul>
-      <p>Se in futuro verranno introdotti strumenti di analisi o cookie non tecnici, questa pagina verrà aggiornata e verrà chiesto il consenso. TODO_GIOVANNI: se scegli un&apos;analitica (es. Plausible), aggiorna qui.</p>
+      <p>Se in futuro verranno introdotti strumenti di analisi o cookie non tecnici, questa pagina verrà aggiornata e verrà chiesto il consenso.</p>
     </LegalPage>
   );
 }

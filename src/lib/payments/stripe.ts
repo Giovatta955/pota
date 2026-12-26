@@ -148,7 +148,8 @@ export const stripeProvider: PaymentProvider = {
     if (!secret) throw new WebhookConfigError("STRIPE_WEBHOOK_SECRET mancante nell'ambiente del server");
     if (!signature) throw new Error("firma mancante");
     // verifica statica: non serve la chiave API per controllare la firma
-    const event = Stripe.webhooks.constructEvent(rawBody, signature, secret); // lancia se la firma non è valida
+    // versione asincrona: funziona sia su Node sia su Cloudflare Workers (Web Crypto)
+    const event = await Stripe.webhooks.constructEventAsync(rawBody, signature, secret, undefined, Stripe.createSubtleCryptoProvider()); // lancia se la firma non è valida
     switch (event.type) {
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded":

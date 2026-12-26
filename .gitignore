@@ -14,3 +14,8 @@ next-env.d.ts
 # versione PHP: segreti e contenuti fuori dal repo
 php/app/config.php
 php/sql/contenuti.sql*
+
+# Cloudflare
+.open-next/
+.wrangler/
+.dev.vars*

@@ -29,7 +29,7 @@ export default async function AdminMedia() {
         <input name="title" required placeholder="Titolo" className={input} />
         <input name="url" required type="url" placeholder="https://… (YouTube, Vimeo o Spotify)" className={input} />
         <textarea name="description" rows={2} placeholder="Descrizione (opzionale)" className={input} />
-        <button className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Aggiungi</button>
+        <button className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white">Aggiungi</button>
         <p className="text-xs text-slate-500">I link YouTube/Vimeo/Spotify restano raggiungibili da chiunque abbia il link: il paywall protegge la pagina, non il file sulla piattaforma. Per contenuti riservati usa il caricamento file qui sopra.</p>
       </form>
       <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200">

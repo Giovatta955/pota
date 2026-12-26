@@ -26,7 +26,7 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [ ] Revisione a campione L4/L5 da parte di Giovanni (segnalazioni da /admin)
 
 - [x] Secondo corso "Concorso docenti secondaria" (banca dati v3.0: 63 argomenti in 10 moduli, 5.770 quiz L1-L6, 1.891 flashcard, 13 prove ufficiali PNRR2/PNRR3 e 13 simulazioni): migrazione `0005_corsi.sql`, script `npm run concorso`, livello ESAME, esame come il bando con correzione degli errori (2026-12-21)
-- [ ] Eseguire `0005_corsi.sql` e caricare i dati del concorso su Supabase, poi pubblicare con `[deploy]`
+- [x] Eseguita `0005_corsi.sql`, dati del concorso caricati su Supabase e corso pubblicato (2026-12-21)
 
 ## Fase 3 — Logica core (con test)
 - [x] SM-2 · debolezza/livelli · composizione esame · controllo accessi paywall — `src/lib/{srs,trainer,exam,access}` (2026-11-04)
@@ -55,12 +55,33 @@ Legenda: `[x]` fatto (con data) · `[ ]` da fare · `TODO_GIOVANNI` = serve un t
 - [x] Sezione "Podcast e video" per sottoargomento + gestione da `/admin/media` — richiede `0002_media.sql` (2026-11-04)
 - [x] Upload file (NotebookLM) in bucket privato con link firmati e paywall via RLS — `0003_media_storage.sql` (2026-11-04)
 - [x] Eseguite `0002_media.sql` e `0003_media_storage.sql` su Supabase, RLS verificata (2026-11-04)
-- [ ] Verificare termini d'uso NotebookLM (uso commerciale) e che l'input siano i riassunti originali, non fonti protette (Giovanni)
+- [x] Preparati 56 documenti per NotebookLM dai riassunti del sito (non dalle slide), con procedura e istruzioni per podcast e video (2026-12-02)
+- [ ] NotebookLM: Google non rivendica la proprietà dei contenuti generati, ma l'uso commerciale con account personale non è esplicito nei termini; usare un account personale (non scolastico), ascoltare ogni episodio prima di pubblicarlo e indicare "voci generate con IA" (Giovanni)
 
 - [x] Piano gratuito: pulizia storico, pannello `/admin/spazio`, backup settimanale cifrato, avviso WAV — `0004_free_tier.sql` (2026-11-04)
 - [x] Eseguita `0004_free_tier.sql` su Supabase: pulizia settimanale attiva (job 1) (2026-11-09)
 - [ ] Segreti GitHub per il backup: `SUPABASE_DB_URL`, `BACKUP_PASSPHRASE` (Giovanni)
 - [ ] SMTP gratuito (es. Resend) in Supabase prima del lancio (Giovanni)
+
+## Lancio ufficiale (decisioni del 2026-12-02)
+- [x] Modello di vendita: Stripe Managed Payments (Stripe venditore). Testi di termini, privacy, recesso, footer e home riscritti di conseguenza; prezzi confermati (9,90 €/mese, pass 39 €); pass di 12 mesi finché non c'è la data del concorso (2026-12-02)
+- [ ] Nome e email del gestore in `src/lib/site.ts` (Giovanni)
+- [ ] Dominio: acquisto (Giovanni), poi collegamento Netlify, Supabase, Stripe (Claude, vedi DEPLOY.md §7)
+- [ ] Attivazione Managed Payments e chiavi live su Stripe; rotazione delle chiavi esposte (Giovanni)
+- [ ] Revisione dei testi legali da parte di un consulente, poi `legalReviewed: true`
+- [ ] Pubblicazione con commit `[deploy]` dopo i punti sopra
+- [x] Visita automatica giornaliera del database (funzione pianificata Netlify `netlify/functions/keep-alive.mts`) per evitare la pausa di Supabase sul piano gratuito (2026-12-21)
+- [ ] Al lancio con clienti paganti: valutare Supabase Pro (backup giornalieri, niente pausa)
+- [x] Sito spostato su Cloudflare Workers (gratis, senza badge): https://pota.studiokore.workers.dev, pubblicazione automatica da GitHub, visita giornaliera del database (2026-12-23)
+- [ ] Cloudflare: segreti SUPABASE_SERVICE_ROLE_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_MONTHLY, STRIPE_PRICE_PASS, PAYMENT_PROVIDER (Giovanni, dal pannello Netlify)
+- [ ] Supabase Auth: aggiungere il nuovo indirizzo a Site URL e Redirect URLs; Stripe: nuovo indirizzo del webhook
+- [ ] Dominio su Cloudflare, poi spegnere Netlify
+
+## Piattaforma multi-corso (2026-12-09)
+- [x] Home trasformata in pagina dei corsi (StudioKore): TFA Sostegno in /tfa-sostegno, Concorso docenti "in arrivo" in /concorso-docenti; elenco corsi in `src/lib/site.ts`
+- [x] Accesso con email e password (registrazione, recupero password); pulsanti Google e Facebook nascosti finché i provider non sono attivi in Supabase (compaiono da soli)
+- [ ] Nome definitivo della piattaforma e contenuti del corso Concorso docenti (Giovanni)
+- [x] Prezzi: abbonamento unico per tutti i corsi (2026-12-21)
 
 ## Fase 7 — Deploy
 - [x] Preparazione deploy: `DEPLOY.md`, `npm run preflight`, header di sicurezza, CI GitHub (2026-11-04)

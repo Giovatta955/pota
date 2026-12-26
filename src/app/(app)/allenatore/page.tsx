@@ -23,11 +23,11 @@ export default async function Trainer() {
       {groups.length > 1 ? (
         <div className="grid gap-2 sm:grid-cols-2">
           {groups.map(({ course }) => (
-            <Link key={course.id} href={`/allenatore/sessione?corso=${course.id}`} className="block rounded-lg bg-indigo-600 px-5 py-3 text-center font-semibold text-white">Allenati: {course.title}</Link>
+            <Link key={course.id} href={`/allenatore/sessione?corso=${course.id}`} className="block rounded-lg bg-brand-600 px-5 py-3 text-center font-semibold text-white">Allenati: {course.title}</Link>
           ))}
         </div>
       ) : (
-        <Link href="/allenatore/sessione" className="block rounded-lg bg-indigo-600 px-5 py-3 text-center font-semibold text-white">Avvia sessione allenatore</Link>
+        <Link href="/allenatore/sessione" className="block rounded-lg bg-brand-600 px-5 py-3 text-center font-semibold text-white">Avvia sessione allenatore</Link>
       )}
       {ranked.length === 0 ? <p className="text-sm text-slate-600">Rispondi a qualche quiz: qui vedrai gli argomenti da rinforzare.</p> : (
         <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200">

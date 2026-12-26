@@ -28,7 +28,7 @@ export default async function Admin() {
                 <ul className="text-sm">{(q.options as { key: string; text: string }[]).map((o) => <li key={o.key}>{o.key === q.correct ? "✔" : "•"} {o.key}) {o.text}</li>)}</ul>
                 <textarea name="explanation" defaultValue={q.explanation as string} rows={3} className="w-full rounded border border-slate-300 p-2 text-sm" />
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={q.active as boolean} /> Attiva (visibile agli utenti)</label>
-                <button className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">Salva domanda</button>
+                <button className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white">Salva domanda</button>
               </form>
             ) : <p className="text-sm text-slate-500">Domanda non trovata.</p>}
             <form action={setReportStatus} className="flex gap-2">

@@ -61,7 +61,7 @@ export function MediaUploader({ subtopics }: { subtopics: Sub[] }) {
       </div>
       <input name="title" required placeholder="Titolo" className={input} />
       <textarea name="description" rows={2} placeholder="Descrizione (opzionale)" className={input} />
-      <button disabled={state === "busy"} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">Carica</button>
+      <button disabled={state === "busy"} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">Carica</button>
       {msg && <p role={state === "err" ? "alert" : "status"} className={`text-sm ${state === "err" ? "text-red-700" : "text-slate-600"}`}>{msg}</p>}
       <p className="text-xs text-slate-500">Il file resta privato: gli utenti lo ascoltano solo se hanno accesso al sottoargomento (gratis o abbonamento). Limite 50 MB per file. Preferisci M4A/MP3: un podcast di 20 minuti pesa 10–20 MB, in WAV oltre 200 MB.</p>
     </form>

@@ -31,13 +31,13 @@ export default async function ExamHome({ searchParams }: { searchParams: Promise
         <nav className="mt-4 flex flex-wrap gap-2" aria-label="Corso">
           {courses.map((c) => (
             <Link key={c.id} href={`/esame?corso=${c.id}`} aria-current={c.id === course?.id ? "page" : undefined}
-              className={`rounded-full border px-4 py-1.5 text-sm ${c.id === course?.id ? "border-indigo-600 bg-indigo-50 font-semibold text-indigo-700" : "border-slate-300 text-slate-600"}`}>{c.title}</Link>
+              className={`rounded-full border px-4 py-1.5 text-sm ${c.id === course?.id ? "border-brand-600 bg-brand-50 font-semibold text-brand-700" : "border-slate-300 text-slate-600"}`}>{c.title}</Link>
           ))}
         </nav>
       )}
       {errore && <p role="alert" className="mt-4 text-sm text-red-700">Non ci sono ancora domande disponibili.</p>}
       {!paid ? (
-        <div className="mt-6 rounded-lg bg-indigo-50 p-4 text-sm">L&apos;esame simulato è incluso nei piani a pagamento. <Link href="/account" className="font-semibold underline">Scegli un piano</Link></div>
+        <div className="mt-6 rounded-lg bg-brand-50 p-4 text-sm">L&apos;esame simulato è incluso nei piani a pagamento. <Link href="/account" className="font-semibold underline">Scegli un piano</Link></div>
       ) : !course ? (
         <p className="mt-6 text-sm text-slate-600">Nessun argomento ancora importato.</p>
       ) : course.max_level >= 6 ? (
@@ -50,7 +50,7 @@ export default async function ExamHome({ searchParams }: { searchParams: Promise
             <label htmlFor="count" className="block text-sm font-medium">Numero di domande</label>
             <input id="count" name="count" type="number" min={config.exam.minQuestions} max={config.exam.maxQuestions} defaultValue={config.exam.minQuestions}
               className="w-28 rounded-lg border border-slate-300 px-3 py-2" />
-            <button className="block rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white">Inizia</button>
+            <button className="block rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white">Inizia</button>
           </form>
         </>
       )}
@@ -72,7 +72,7 @@ function Concorso({ course, tests }: { course: Course; tests: TestRow[] }) {
         <p className="mt-1 text-sm text-slate-600">Ogni volta domande diverse, con la ripartizione del bando: 10 pedagogia, 15 psicopedagogia e inclusione, 15 metodologia e valutazione, 5 inglese, 5 digitale.</p>
         <form action={startExam} className="mt-3">
           <input type="hidden" name="course" value={course.id} />
-          <button className="rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white">Inizia la simulazione</button>
+          <button className="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white">Inizia la simulazione</button>
         </form>
       </section>
       {official.length > 0 && (
@@ -93,7 +93,7 @@ function TestList({ title, note, tests }: { title: string; note: string; tests: 
           <li key={t.id}>
             <form action={startOfficialTest}>
               <input type="hidden" name="test" value={t.id} />
-              <button className="w-full rounded-lg border border-slate-300 px-4 py-3 text-left text-sm hover:border-indigo-600">{t.title}</button>
+              <button className="w-full rounded-lg border border-slate-300 px-4 py-3 text-left text-sm hover:border-brand-600">{t.title}</button>
             </form>
           </li>
         ))}

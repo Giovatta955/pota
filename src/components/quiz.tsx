@@ -17,7 +17,7 @@ export function Quiz({ questions, mode = "quiz" }: { questions: QuizQuestion[]; 
 
   if (!questions.length) return <p className="text-sm text-slate-500">Nessuna domanda disponibile per questa scelta.</p>;
   if (i >= questions.length)
-    return <p role="status" className="rounded-lg bg-indigo-50 p-4 text-lg">Hai risposto correttamente a <b>{score}</b> domande su {questions.length}.</p>;
+    return <p role="status" className="rounded-lg bg-brand-50 p-4 text-lg">Hai risposto correttamente a <b>{score}</b> domande su {questions.length}.</p>;
 
   const q = questions[i]!;
   const answer = (key: string) => {
@@ -61,7 +61,7 @@ export function Quiz({ questions, mode = "quiz" }: { questions: QuizQuestion[]; 
           {fb.reference && <p className="text-slate-500">Rif.: {fb.reference}</p>}
           <div className="flex items-center justify-between pt-2">
             <button onClick={report} disabled={reported} className="text-xs text-slate-500 underline">{reported ? "Segnalata, grazie" : "Segnala errore"}</button>
-            <button onClick={next} className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white">{i + 1 === questions.length ? "Fine" : "Avanti"}</button>
+            <button onClick={next} className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white">{i + 1 === questions.length ? "Fine" : "Avanti"}</button>
           </div>
         </div>
       )}

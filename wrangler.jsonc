@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pota",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "pota" }],
+  // Cache delle pagine su Workers KV (namespace "studiokore-cache").
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "571af16baa8f4b509c146c1897f4831e" }],
+  // Valori PUBBLICI (finiscono comunque nel browser). I SEGRETI vanno solo nel pannello Cloudflare.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://kyjcoscljfrqeiittagh.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_gTS0do9EtREJQnBuXY9JwA_fEKD3JeH",
+    "NEXT_PUBLIC_SITE_URL": "https://pota.studiokore.workers.dev"
+  },
+  // Visita giornaliera del database alle 06:17 UTC (vedi cloudflare/worker.ts).
+  "triggers": { "crons": ["17 6 * * *"] },
+  "observability": { "enabled": true }
+}

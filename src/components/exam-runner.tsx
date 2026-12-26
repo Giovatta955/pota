@@ -39,7 +39,7 @@ export function ExamRunner({ examId, questions, secondsLeft }: { examId: string;
         {q.options.map((o) => (
           <li key={o.key}>
             <button onClick={() => setAnswers((a) => ({ ...a, [q.id]: o.key as "A" }))} aria-pressed={answers[q.id] === o.key}
-              className={`w-full rounded-lg border px-4 py-3 text-left ${answers[q.id] === o.key ? "border-indigo-600 bg-indigo-50" : "border-slate-300"}`}>
+              className={`w-full rounded-lg border px-4 py-3 text-left ${answers[q.id] === o.key ? "border-brand-600 bg-brand-50" : "border-slate-300"}`}>
               <b className="mr-2">{o.key}</b>{o.text}
             </button>
           </li>
@@ -48,7 +48,7 @@ export function ExamRunner({ examId, questions, secondsLeft }: { examId: string;
       <div className="mt-6 flex items-center justify-between gap-2">
         <button disabled={i === 0} onClick={() => setI(i - 1)} className="rounded-lg border border-slate-300 px-4 py-2 disabled:opacity-40">Indietro</button>
         {i < questions.length - 1
-          ? <button onClick={() => setI(i + 1)} className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white">Avanti</button>
+          ? <button onClick={() => setI(i + 1)} className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white">Avanti</button>
           : <button disabled={pending} onClick={() => { if (answered === questions.length || window.confirm(`Hai lasciato ${questions.length - answered} domande senza risposta. Consegnare?`)) submit(); }}
               className="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white">Consegna</button>}
       </div>

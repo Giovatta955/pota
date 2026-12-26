@@ -28,7 +28,7 @@ function Branch({ node, depth, color }: { node: MapNode; depth: number; color: C
 
   const isRoot = depth === 0;
   const boxCls = isRoot
-    ? "bg-indigo-700 border-indigo-800 text-white text-base font-bold"
+    ? "bg-brand-700 border-brand-800 text-white text-base font-bold"
     : `${color!.box} ${depth === 1 ? "font-semibold text-sm" : "text-sm"}`;
 
   const box = (
@@ -78,7 +78,7 @@ function VBranch({ node, depth, color }: { node: MapNode; depth: number; color: 
   const [state, setState] = useState<{ gen: number; open: boolean }>({ gen: ctl.gen, open: depth < 1 });
   const open = state.gen === ctl.gen ? state.open : (ctl.all === null ? depth < 1 : ctl.all || depth === 0);
   const isRoot = depth === 0;
-  const boxCls = isRoot ? "bg-indigo-700 border-indigo-800 text-white font-bold" : `${color!.box} ${depth === 1 ? "font-semibold" : ""}`;
+  const boxCls = isRoot ? "bg-brand-700 border-brand-800 text-white font-bold" : `${color!.box} ${depth === 1 ? "font-semibold" : ""}`;
   return (
     <div>
       <button type="button" disabled={!kids.length} onClick={() => setState({ gen: ctl.gen, open: !open })} aria-expanded={kids.length ? open : undefined}
